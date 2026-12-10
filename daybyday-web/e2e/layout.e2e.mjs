@@ -27,7 +27,7 @@ const base = `http://localhost:${server.address().port}/`;
 let failed = 0;
 const check = (label, ok, detail = '') => { if (!ok) failed += 1; console.log(`${ok ? 'OK    ' : 'ECHEC '} ${label}${detail ? ` — ${detail}` : ''}`); };
 
-const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dayKey = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); // date de Paris (E03-REQ-03)
 const seed = () => {
   const now = new Date().toISOString();
   const names = ['Appeler le plombier', 'Renouveler le passeport', 'Acheter du pain', 'Dentiste', 'Réserver le train', 'Ranger le garage', 'Payer la cantine', 'Écrire à Marie', 'Planifier les vacances', 'Changer les piles'];
@@ -202,9 +202,9 @@ try {
   await page.waitForSelector('app-backlog');
   check('nom modifié', same((await names('.backlog-row__name')).map((t) => t.trim()), ['Acheter du pain', 'Sport du soir']));
 
-  // forme du stockage inchangée
-  const stored = await page.evaluate(() => ({ keys: Object.keys(JSON.parse(localStorage.getItem('daybyday.state'))).sort(), all: Object.keys(localStorage).sort() }));
-  check('clés de stockage inchangées', same(stored.keys, ['backlog', 'currentDayKey', 'today']) && same(stored.all, ['daybyday.state']), JSON.stringify(stored));
+  // L'app V2 n'écrit plus `daybyday.state` : le journal et l'identifiant d'appareil prennent le relais (story 3.1)
+  const stored = await page.evaluate(() => ({ v1: localStorage.getItem('daybyday.state'), v2Keys: Object.keys(JSON.parse(localStorage.getItem('daybyday.v2'))).sort(), all: Object.keys(localStorage).sort() }));
+  check('clés de stockage : V1 jamais écrit, journal V2 et deviceId présents', stored.v1 === null && same(stored.v2Keys, ['entries', 'items', 'version']) && stored.all.includes('daybyday.v2') && stored.all.includes('daybyday.deviceId') && !stored.all.includes('daybyday.state'), JSON.stringify(stored));
 
   // hors-ligne après premier chargement
   await page.goto(`${base}#/today`);

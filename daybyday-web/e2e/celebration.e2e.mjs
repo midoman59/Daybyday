@@ -24,7 +24,7 @@ const base = `http://localhost:${server.address().port}/`;
 
 let failed = 0;
 const check = (label, ok, detail = '') => { if (!ok) failed += 1; console.log(`${ok ? 'OK    ' : 'ECHEC '} ${label}${detail ? ` — ${detail}` : ''}`); };
-const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dayKey = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); // date de Paris (E03-REQ-03)
 const NAMES = ['Appeler le plombier', 'Acheter du pain', 'Dentiste'];
 const seed = (doneAll = false) => {
   const now = new Date().toISOString();
@@ -132,7 +132,7 @@ try {
   }
   // Today vide : pas de bandeau
   const ctx = await browser.newContext({ viewport: { width: 390, height: 780 } });
-  await ctx.addInitScript(() => localStorage.setItem('daybyday.state', JSON.stringify({ backlog: [], today: [], currentDayKey: (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })() })));
+  await ctx.addInitScript(() => localStorage.setItem('daybyday.state', JSON.stringify({ backlog: [], today: [], currentDayKey: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()) })));
   const pg = await ctx.newPage();
   await pg.goto(base); await pg.waitForSelector('app-today'); await pg.waitForTimeout(200);
   check('Today vide : aucun bandeau', (await count(pg, '.today__banner')) === 0);

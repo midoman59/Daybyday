@@ -69,3 +69,4 @@ Verify : avec une date simulée, cocher une Task et une Habit un lundi ; le mard
 - Assumption : le changement de date à l'écran se déclenche au retour au premier plan et par un minuteur jusqu'à minuit de Paris (E03-REQ-33) ; à confirmer par le créateur (voir l'epic).
 - Assumption : l'étiquette de date de Today (`dateLabel`) suit la date de Paris et se met à jour avec elle.
 - Risque élevé : décalage d'un jour possible au changement d'heure ; vérification au-delà des critères : parcourir les deux dimanches de changement d'heure avec l'horloge injectée.
+- 3.1 livrée : backlog() = tous les éléments non supprimés ; aucune habitude créée ni date rafraîchie hors action (todayKey recalculé dans beginAction du store) ; les marqueurs de migration (added=false, deletedAt) doivent être respectés par la création du jour (REQ-30) ; migration datée à currentDayKey V1, Today vide si ce jour est passé.

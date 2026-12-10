@@ -30,7 +30,7 @@ export class TodayComponent implements OnDestroy {
   private readonly store = inject(DayByDayStoreService);
   private readonly composerInput = viewChild<ElementRef<HTMLInputElement>>('composerInput');
 
-  readonly dateLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  readonly dateLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }).format(new Date());
   readonly quickAddName = signal('');
   readonly composerOpen = signal(false);
   /** Phrase de la bulle d'encouragement, `null` quand elle est retirée. */

@@ -24,7 +24,7 @@ const base = `http://localhost:${server.address().port}/`;
 const PHRASES = ['Bravo, une de faite !', 'Et hop, une de moins !', 'Super, ça avance !', 'Joli coup !', 'Yes, au suivant !', 'Quelle belle journée en route !', 'Chaque case compte, et celle-là aussi !', 'Nickel, continuez comme ça !', 'Vous êtes sur la bonne pente !', 'Bien joué, tranquillement !'];
 let failed = 0;
 const check = (label, ok, detail = '') => { if (!ok) failed += 1; console.log(`${ok ? 'OK    ' : 'ECHEC '} ${label}${detail ? ` — ${detail}` : ''}`); };
-const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dayKey = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); // date de Paris (E03-REQ-03)
 const seed = () => {
   const now = new Date().toISOString();
   const names = ['Appeler le plombier', 'Acheter du pain', 'Dentiste', 'Ranger le garage', 'Écrire à Marie'];
