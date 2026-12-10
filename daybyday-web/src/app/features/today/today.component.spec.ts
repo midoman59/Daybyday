@@ -59,7 +59,7 @@ describe('TodayComponent', () => {
     fixture.detectChanges();
     expect(text(el, '.ring__text')).toBe('0/2');
 
-    (el.querySelector('button[aria-label="Retirer de aujourd\'hui"]') as HTMLButtonElement).click();
+    (el.querySelector('button[aria-label="Retirer « a » de aujourd\'hui"]') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(Array.from(el.querySelectorAll('.today-item__name')).map((n) => n.textContent?.trim())).toEqual(['b']);
     expect(store.backlog().length).toBe(2);

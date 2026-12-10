@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
 import { ArrowLeft, LucideAngularModule, Monitor, Moon, Sun } from 'lucide-angular';
 import { ThemePreference, ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-settings',
-  imports: [RouterLink, MatButtonModule, LucideAngularModule],
+  imports: [RouterLink, LucideAngularModule],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

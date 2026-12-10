@@ -11,6 +11,8 @@ $light: (
   ink: #12142b,
   ink-muted: #585e80,
   border: #e3e5f2,
+  // Contour des contrôles: dérivé de track-line, assombri pour atteindre 3:1 sur background et tile.
+  control-border: #7d84aa,
   primary: #4f46e5,
   on-primary: #ffffff,
   primary-soft: #e7e8fd,
@@ -27,6 +29,7 @@ $dark: (
   ink: #e8eafb,
   ink-muted: #9aa1c9,
   border: #222744,
+  control-border: #6e75a6,
   primary: #8b93ff,
   on-primary: #0a0c16,
   primary-soft: #252b55,
@@ -43,6 +46,7 @@ $dark: (
   --dbd-ink: #{map.get($p, ink)};
   --dbd-ink-muted: #{map.get($p, ink-muted)};
   --dbd-border: #{map.get($p, border)};
+  --dbd-control-border: #{map.get($p, control-border)};
   --dbd-primary: #{map.get($p, primary)};
   --dbd-on-primary: #{map.get($p, on-primary)};
   --dbd-primary-soft: #{map.get($p, primary-soft)};
@@ -167,9 +171,22 @@ body {
   background: var(--dbd-background);
   color: var(--dbd-ink);
   transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+// Aucune animation hors changements d'état instantanés (transitions, ripples Material, animations).
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mat-ripple-element,
+  .mdc-icon-button__ripple,
+  .mat-mdc-button-persistent-ripple {
+    display: none !important;
   }
 }
 

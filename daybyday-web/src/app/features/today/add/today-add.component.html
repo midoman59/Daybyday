@@ -38,7 +38,7 @@
                   <span class="t-meta t-muted">{{ daysLabel(item.daysOfWeek) }}</span>
                 }
               </div>
-              <button type="button" class="icon-btn" (click)="add(item.id)" aria-label="Ajouter à aujourd'hui">
+              <button type="button" class="icon-btn" (click)="add(item.id)" [attr.aria-label]="'Ajouter « ' + item.name + ' » à aujourd\'hui'">
                 <lucide-icon [img]="icons.Plus" [size]="24" aria-hidden="true"></lucide-icon>
               </button>
             </li>

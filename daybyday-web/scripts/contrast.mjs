@@ -1,4 +1,5 @@
-// Vérifie les contrastes WCAG des 7 couples de la palette, en clair et en sombre,
+// Vérifie les contrastes WCAG de la palette, en clair et en sombre : texte (4,5:1, WCAG 1.4.3)
+// et éléments d'interface (3:1, WCAG 1.4.11 : contours de champs, pastilles, bascules, case à cocher),
 // à partir des maps $light et $dark de src/styles.scss (la source des tokens).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +22,7 @@ const ratio = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-// [libellé, premier plan, fond, minimum]. Le contour primary/tile est un élément d'interface (3:1).
+// [libellé, premier plan, fond, minimum]. Les couples « (interface) » sont non textuels (3:1).
 const PAIRS = [
   ['ink/background', 'ink', 'background', 4.5],
   ['ink/tile', 'ink', 'tile', 4.5],
@@ -30,6 +31,11 @@ const PAIRS = [
   ['on-primary/primary', 'on-primary', 'primary', 4.5],
   ['on-primary-soft/primary-soft', 'on-primary-soft', 'primary-soft', 4.5],
   ['primary/tile (interface)', 'primary', 'tile', 3],
+  ['control-border/tile (champs, pastilles)', 'control-border', 'tile', 3],
+  ['control-border/background (champs)', 'control-border', 'background', 3],
+  ['primary/primary-soft (bascule choisie)', 'primary', 'primary-soft', 3],
+  ['ink-muted/tile (case à cocher)', 'ink-muted', 'tile', 3],
+  ['primary/background (jour choisi, focus)', 'primary', 'background', 3],
 ];
 
 let failures = 0;
@@ -39,7 +45,7 @@ for (const theme of ['light', 'dark']) {
     const value = ratio(palette[fg], palette[bg]);
     const ok = value >= min;
     if (!ok) failures += 1;
-    console.log(`${theme.padEnd(5)} ${label.padEnd(30)} ${value.toFixed(2).padStart(6)} (min ${min}) ${ok ? 'OK' : 'ECHEC'}`);
+    console.log(`${theme.padEnd(5)} ${label.padEnd(42)} ${value.toFixed(2).padStart(6)} (min ${min}) ${ok ? 'OK' : 'ECHEC'}`);
   }
 }
 console.log(failures ? `ECHEC : ${failures} couple(s) sous le seuil` : 'ALL PASS');

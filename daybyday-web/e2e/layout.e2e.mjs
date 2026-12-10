@@ -61,6 +61,7 @@ const screens = [
   { name: 'backlog', hash: 'backlog', ready: 'app-backlog' },
   { name: 'edition', hash: 'backlog/new', ready: 'app-item-edit', prepare: async (page) => { await page.getByRole('button', { name: 'Habitude' }).click(); await page.getByLabel('Nom').fill('Sport du matin'); await page.getByRole('button', { name: 'lundi' }).click(); } },
   { name: 'depuis-le-backlog', hash: 'today/add', ready: 'app-today-add' },
+  { name: 'reglages', hash: 'settings', ready: 'app-settings' },
 ];
 
 try {
@@ -82,6 +83,17 @@ try {
         check(`${tag} : dernier élément au-dessus de la navigation`, m.gapToNav >= 0, `${m.gapToNav} px`);
         check(`${tag} : ${width >= 600 ? 4 : 2} colonnes`, m.cols === (width >= 600 ? 4 : 2), String(m.cols));
         if (width >= 600) check(`${tag} : contenu <= 960 px`, m.contentWidth <= 960, `${m.contentWidth} px`);
+        const motion = await page.evaluate(() => [...document.querySelectorAll('.nav__link, .icon-btn, .btn-primary, .pill-group button, .day-picker__btn, .theme-choice__option, .tile--action')].filter((el) => getComputedStyle(el).transitionDuration.split(',').some((d) => parseFloat(d) > 0)).length);
+        check(`${tag} : prefers-reduced-motion sans transition`, motion === 0, `${motion} élément(s) animé(s)`);
+        if (s.name === 'reglages') {
+          const radios = await page.evaluate(() => { const r = [...document.querySelectorAll('input[type=radio][name=theme]')]; return { n: r.length, checked: r.filter((x) => x.checked).length, main: document.querySelectorAll('main.screen').length }; });
+          check(`${tag} : <main>, 3 boutons radio dont 1 coché`, radios.n === 3 && radios.checked === 1 && radios.main === 1, JSON.stringify(radios));
+          await page.getByRole('radio', { name: 'Auto' }).focus();
+          await page.keyboard.press('ArrowRight');
+          await page.waitForTimeout(120);
+          check(`${tag} : flèche droite -> Clair`, await page.getByRole('radio', { name: 'Clair' }).isChecked() && await page.getByRole('radio', { name: 'Clair' }).evaluate((el) => el === document.activeElement));
+          await page.getByRole('radio', { name: 'Auto' }).click();
+        }
         if (s.name === 'edition') {
           const rows = await page.evaluate(() => { const b = [...document.querySelectorAll('.day-picker__btn')]; return { n: b.length, tops: new Set(b.map((x) => Math.round(x.getBoundingClientRect().top))).size, w: Math.round(b[0].getBoundingClientRect().width), h: Math.round(b[0].getBoundingClientRect().height) }; });
           check(`${tag} : 7 pastilles 48 px, ${width < 600 ? '4+3 sur 2 lignes' : '1 ligne'}`, rows.n === 7 && rows.w === 48 && rows.h === 48 && rows.tops === (width < 600 ? 2 : 1), JSON.stringify(rows));
@@ -137,7 +149,7 @@ try {
   await box.check();
 
   // retirer de Today (reste dans le Backlog)
-  await page.getByRole('button', { name: "Retirer de aujourd'hui" }).nth(1).click();
+  await page.getByRole('button', { name: "Retirer « Appeler le dentiste » de aujourd'hui" }).click();
   await settle();
   check('retirer : disparaît de Today', same((await names('.today-item__name')).map((t) => t.trim()), ['Acheter du pain', 'Sport']));
   check('retirer : reste dans le Backlog', same(await backlogNames(), ['Acheter du pain', 'Appeler le dentiste', 'Sport']));
@@ -161,7 +173,7 @@ try {
   await page.getByRole('link', { name: /Depuis le backlog/ }).click();
   await page.waitForSelector('app-today-add');
   check('liste « Depuis le backlog » = éléments absents de Today', same((await names('.pick-row__name')).map((t) => t.trim()), ['Appeler le dentiste']));
-  await page.getByRole('button', { name: "Ajouter à aujourd'hui" }).click();
+  await page.getByRole('button', { name: "Ajouter « Appeler le dentiste » à aujourd'hui" }).click();
   await settle();
   check('élément ajouté, plus proposé', (await page.locator('.pick-row').count()) === 0 && (await page.locator('.empty-note').innerText()).includes('Tout est déjà dans Today'));
   check('ajouté à la fin de Today', same(await todayNames(), ['Acheter du pain', 'Sport', 'Appeler le dentiste']));
@@ -171,18 +183,18 @@ try {
   await page.waitForSelector('app-backlog');
   let dialogText = '';
   page.once('dialog', (d) => { dialogText = d.message(); d.dismiss(); });
-  await page.getByRole('button', { name: 'Supprimer' }).nth(1).click();
+  await page.getByRole('button', { name: 'Supprimer « Appeler le dentiste »' }).click();
   await settle();
   check('suppression annulée : élément conservé, confirmation demandée', (await page.locator('.backlog-row').count()) === 3 && dialogText.includes('Appeler le dentiste'), dialogText);
   page.once('dialog', (d) => d.accept());
-  await page.getByRole('button', { name: 'Supprimer' }).nth(1).click();
+  await page.getByRole('button', { name: 'Supprimer « Appeler le dentiste »' }).click();
   await settle();
   check('suppression confirmée : retiré du Backlog', same((await names('.backlog-row__name')).map((t) => t.trim()), ['Acheter du pain', 'Sport']));
   check('suppression confirmée : retiré aussi de Today', same(await todayNames(), ['Acheter du pain', 'Sport']));
 
   // modification
   await page.goto(`${base}#/backlog`);
-  await page.getByRole('link', { name: 'Modifier' }).nth(1).click();
+  await page.getByRole('link', { name: 'Modifier « Sport »' }).click();
   await settle();
   check('édition d\'une habitude : bascule absente, jours préremplis', (await page.getByRole('button', { name: 'Tâche' }).count()) === 0 && (await page.locator('.day-picker__btn[aria-pressed="true"]').count()) === 7);
   await page.getByLabel('Nom').fill('Sport du soir');
@@ -210,7 +222,7 @@ try {
   await page.keyboard.press('Enter');
   await page.getByRole('checkbox', { name: 'Hors-ligne' }).check();
   check('hors-ligne : ajout et coche', await ring() === '2/3');
-  await page.getByRole('button', { name: "Retirer de aujourd'hui" }).nth(2).click();
+  await page.getByRole('button', { name: "Retirer « Hors-ligne » de aujourd'hui" }).click();
   check('hors-ligne : retrait', same((await names('.today-item__name')).map((t) => t.trim()), ['Acheter du pain', 'Sport du soir']));
   await page.getByRole('link', { name: 'Backlog', exact: true }).click();
   await page.waitForSelector('app-backlog');

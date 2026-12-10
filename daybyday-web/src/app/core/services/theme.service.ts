@@ -47,6 +47,16 @@ export class ThemeService {
     }
   }
 
+  // Auto : chaque balise garde la couleur de son média (clair/sombre du système).
+  // Choix manuel : les balises prennent toutes la couleur du thème choisi, quel que soit le système.
+  private updateThemeColor(preference: ThemePreference, effective: 'light' | 'dark'): void {
+    this.document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      const forDark = meta.getAttribute('media')?.includes('dark') ?? false;
+      const color = preference === 'auto' && meta.hasAttribute('media') ? THEME_COLOR[forDark ? 'dark' : 'light'] : THEME_COLOR[effective];
+      meta.setAttribute('content', color);
+    });
+  }
+
   private apply(preference: ThemePreference): void {
     const root = this.document.documentElement;
     if (preference === 'auto') {
@@ -55,6 +65,6 @@ export class ThemeService {
       root.setAttribute('data-theme', preference);
     }
     const effective = preference === 'auto' ? (this.systemDark?.matches ? 'dark' : 'light') : preference;
-    this.document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[effective]);
+    this.updateThemeColor(preference, effective);
   }
 }

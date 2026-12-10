@@ -75,4 +75,90 @@ describe('ThemeService', () => {
     service.set('dark');
     expect(service.preference()).toBe('dark');
   });
+  describe('couleur système et meta theme-color', () => {
+    let metas: HTMLMetaElement[];
+    let listener: (() => void) | null;
+    let systemDark: boolean;
+
+    beforeEach(() => {
+      listener = null;
+      systemDark = false;
+      metas = [
+        ['#f5f6fc', '(prefers-color-scheme: light)'],
+        ['#0a0c16', '(prefers-color-scheme: dark)'],
+      ].map(([content, media]) => {
+        const meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        meta.content = content;
+        meta.media = media;
+        document.head.appendChild(meta);
+        return meta;
+      });
+      spyOn(window, 'matchMedia').and.callFake(
+        () =>
+          ({
+            get matches() {
+              return systemDark;
+            },
+            addEventListener: (_: string, cb: () => void) => (listener = cb),
+            removeEventListener: () => undefined,
+          }) as unknown as MediaQueryList,
+      );
+    });
+
+    afterEach(() => metas.forEach((m) => m.remove()));
+
+    const colors = () => metas.map((m) => m.getAttribute('content'));
+
+    it('en Auto, suit le changement du système en direct et met à jour la couleur de la barre', () => {
+      const service = create();
+      TestBed.flushEffects();
+      expect(service.preference()).toBe('auto');
+      expect(colors()).toEqual(['#f5f6fc', '#0a0c16']);
+      expect(root.hasAttribute('data-theme')).toBeFalse();
+
+      systemDark = true;
+      listener?.();
+      expect(root.hasAttribute('data-theme')).toBeFalse();
+      expect(colors()).toEqual(['#f5f6fc', '#0a0c16']);
+      expect(listener).not.toBeNull();
+    });
+
+    it('en Auto avec système sombre sans média, la balise unique prend la couleur sombre', () => {
+      metas.forEach((m) => m.removeAttribute('media'));
+      systemDark = true;
+      const service = create();
+      TestBed.flushEffects();
+      expect(service.preference()).toBe('auto');
+      expect(colors()).toEqual(['#0a0c16', '#0a0c16']);
+
+      systemDark = false;
+      listener?.();
+      expect(colors()).toEqual(['#f5f6fc', '#f5f6fc']);
+    });
+
+    it('un choix manuel impose sa couleur à toutes les balises, malgré le système', () => {
+      const service = create();
+      service.set('dark');
+      TestBed.flushEffects();
+      expect(colors()).toEqual(['#0a0c16', '#0a0c16']);
+
+      service.set('light');
+      TestBed.flushEffects();
+      expect(colors()).toEqual(['#f5f6fc', '#f5f6fc']);
+
+      service.set('auto');
+      TestBed.flushEffects();
+      expect(colors()).toEqual(['#f5f6fc', '#0a0c16']);
+    });
+
+    it('un choix manuel ignore les changements du système', () => {
+      const service = create();
+      service.set('light');
+      TestBed.flushEffects();
+      systemDark = true;
+      listener?.();
+      expect(colors()).toEqual(['#f5f6fc', '#f5f6fc']);
+    });
+  });
 });

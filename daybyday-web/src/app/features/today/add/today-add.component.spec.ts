@@ -30,7 +30,7 @@ describe('TodayAddComponent', () => {
     const el: HTMLElement = fixture.nativeElement;
     expect(names(el)).toEqual(['B', 'C']);
 
-    (el.querySelector('button[aria-label="Ajouter à aujourd\'hui"]') as HTMLButtonElement).click();
+    (el.querySelector('button[aria-label="Ajouter « B » à aujourd\'hui"]') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(names(el)).toEqual(['C']);
     expect(store.today().map((e) => store.getItem(e.itemId)?.name)).toEqual(['A', 'B']);

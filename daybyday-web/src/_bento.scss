@@ -9,7 +9,11 @@
 .screen {
   max-width: 960px;
   margin: 0 auto;
-  padding: var(--dbd-space-4) var(--dbd-space-4) calc(96px + env(safe-area-inset-bottom, 0px));
+  // viewport-fit=cover : le contenu reste hors encoche et barres de gestes, de chaque côté.
+  padding-top: calc(var(--dbd-space-4) + env(safe-area-inset-top, 0px));
+  padding-right: calc(var(--dbd-space-4) + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(var(--dbd-space-4) + env(safe-area-inset-left, 0px));
 
   &--form {
     max-width: 640px;
@@ -176,7 +180,7 @@
   gap: var(--dbd-space-2);
   min-height: 44px;
   padding: 0 var(--dbd-space-4);
-  border: 1px solid var(--dbd-border);
+  border: 1px solid var(--dbd-control-border);
   border-radius: var(--dbd-radius-full);
   background: var(--dbd-tile);
   color: var(--dbd-ink-muted);
@@ -208,7 +212,7 @@
   display: flex;
   gap: var(--dbd-space-2);
   padding: 4px;
-  border: 1px solid var(--dbd-border);
+  border: 1px solid var(--dbd-control-border);
   border-radius: var(--dbd-radius-full);
   background: var(--dbd-tile);
 
@@ -226,10 +230,22 @@
     cursor: pointer;
     transition: background-color 0.15s ease-out, color 0.15s ease-out;
 
-    &[aria-pressed='true'],
-    &[aria-checked='true'] {
+    // L'état sélectionné ne repose pas sur la couleur seule : contour 2 px et coche, en plus du fond.
+    &[aria-pressed='true'] {
       background: var(--dbd-primary-soft);
       color: var(--dbd-on-primary-soft);
+      box-shadow: inset 0 0 0 2px var(--dbd-primary);
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 5px;
+        height: 10px;
+        margin: -3px 8px 0 0;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
     }
   }
 }

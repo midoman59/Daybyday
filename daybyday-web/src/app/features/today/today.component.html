@@ -63,7 +63,7 @@
               @if (row.item.type === 'habit') {
                 <lucide-icon [img]="icons.Repeat" [size]="16" role="img" aria-label="Habitude" class="today-item__habit-icon"></lucide-icon>
               }
-              <button type="button" class="icon-btn" (click)="remove(row.itemId)" aria-label="Retirer de aujourd'hui">
+              <button type="button" class="icon-btn" (click)="remove(row.itemId)" [attr.aria-label]="'Retirer « ' + row.item.name + ' » de aujourd\'hui'">
                 <lucide-icon [img]="icons.X" [size]="20" aria-hidden="true"></lucide-icon>
               </button>
             </li>

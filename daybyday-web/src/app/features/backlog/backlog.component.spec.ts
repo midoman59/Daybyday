@@ -64,7 +64,8 @@ describe('BacklogComponent', () => {
     store.addTask('A');
     const fixture = create();
     const confirmSpy = spyOn(window, 'confirm').and.returnValues(false, true);
-    const del = () => (fixture.nativeElement.querySelector('button[aria-label="Supprimer"]') as HTMLButtonElement).click();
+    const del = () => (fixture.nativeElement.querySelector('button[aria-label="Supprimer « A »"]') as HTMLButtonElement).click();
+    expect(fixture.nativeElement.querySelector('a[aria-label="Modifier « A »"]')).not.toBeNull();
 
     del();
     expect(store.backlog().length).toBe(1);

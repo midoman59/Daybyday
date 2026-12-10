@@ -46,10 +46,10 @@
                   <span class="backlog-row__days t-meta t-muted">{{ daysLabel(item.daysOfWeek) }}</span>
                 }
               </div>
-              <a class="icon-btn" [routerLink]="['/backlog', item.id, 'edit']" aria-label="Modifier">
+              <a class="icon-btn" [routerLink]="['/backlog', item.id, 'edit']" [attr.aria-label]="'Modifier « ' + item.name + ' »'">
                 <lucide-icon [img]="icons.Pencil" [size]="20" aria-hidden="true"></lucide-icon>
               </a>
-              <button type="button" class="icon-btn" (click)="remove(item)" aria-label="Supprimer">
+              <button type="button" class="icon-btn" (click)="remove(item)" [attr.aria-label]="'Supprimer « ' + item.name + ' »'">
                 <lucide-icon [img]="icons.Trash2" [size]="20" aria-hidden="true"></lucide-icon>
               </button>
             </li>

@@ -1,77 +1,71 @@
-.page {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: var(--dbd-space-4) var(--dbd-space-4) calc(96px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  flex-direction: column;
-  gap: var(--dbd-space-4);
-}
-
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: var(--dbd-space-2);
-
-  h1 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-}
-
-.section {
+.settings__section {
   display: flex;
   flex-direction: column;
   gap: var(--dbd-space-3);
 
   h2 {
     margin: 0;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--dbd-ink-muted);
   }
+}
+
+.settings__hint {
+  margin: 0;
 }
 
 .theme-choice {
   display: flex;
   gap: var(--dbd-space-2);
 
-  &__btn {
+  &__option {
+    position: relative;
     flex: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--dbd-space-2);
     min-height: 44px;
-    padding: 0 var(--dbd-space-4);
+    padding: 0 var(--dbd-space-3);
     border-radius: var(--dbd-radius-full);
-    border: 1px solid var(--dbd-border);
+    border: 1px solid var(--dbd-control-border);
     background: var(--dbd-tile);
     color: var(--dbd-ink);
-    font: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.15s ease-out, color 0.15s ease-out;
 
+    // Sélection : fond, contour de 2 px et coche, jamais la couleur seule.
     &--selected {
       background: var(--dbd-primary-soft);
       color: var(--dbd-on-primary-soft);
       border-color: var(--dbd-primary);
+      box-shadow: inset 0 0 0 1px var(--dbd-primary);
+
+      &::after {
+        content: '';
+        width: 5px;
+        height: 10px;
+        margin-top: -3px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
     }
 
-    &:focus-visible {
+    &:has(.theme-choice__input:focus-visible) {
       outline: 2px solid var(--dbd-primary);
       outline-offset: 2px;
     }
   }
-}
 
-.hint {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--dbd-ink-muted);
+  // Masqué visuellement mais présent pour le clavier et les lecteurs d'écran ; couvre la pastille (cible 44 px).
+  &__input {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
 }
