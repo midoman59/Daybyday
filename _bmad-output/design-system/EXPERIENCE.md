@@ -59,9 +59,9 @@ Français, forme neutre ou vouvoiement. Phrases courtes, sans pression. **Except
 | « Bravo, une de faite ! » | « Vous avez rattrapé votre retard. » |
 | « Hors-ligne · sera synchronisé » | « Erreur réseau ! » |
 
-**Encouragements (10 variantes tirées au sort, à valider avec l'utilisateur) :** « Bravo, une de faite ! » · « Et hop, une de moins ! » · « Super, ça avance ! » · « Joli coup ! » · « Yes, au suivant ! » · « Quelle belle journée en route ! » · « Chaque case compte, et celle-là aussi ! » · « Nickel, continuez comme ça ! » · « Vous êtes sur la bonne pente ! » · « Bien joué, tranquillement ! ». Fin de journée : « Journée terminée — bravo ! ». Jamais de message sur le passé (« hier », « série », « retard »).
+**Encouragements (10 variantes tirées au sort, validées par l'utilisateur qui en a délégué la rédaction) :** « Bravo, une de faite ! » · « Et hop, une de moins ! » · « Super, ça avance ! » · « Joli coup ! » · « Yes, au suivant ! » · « Quelle belle journée en route ! » · « Chaque case compte, et celle-là aussi ! » · « Nickel, continuez comme ça ! » · « Vous êtes sur la bonne pente ! » · « Bien joué, tranquillement ! ». Fin de journée : « Journée terminée — bravo ! ». Jamais de message sur le passé (« hier », « série », « retard »).
 
-**Rappels :** matin 9 h 00 « Bonne journée ! Qu'est-ce qui compte aujourd'hui ? » ; soir 17 h 50 « Tout est saisi et coché ? » [ASSUMPTION: textes proposés par Sally, à ajuster].
+**Rappels :** matin 9 h 00 « Bonne journée ! Qu'est-ce qui compte aujourd'hui ? » ; soir 17 h 50 « Tout est saisi et coché ? » (textes validés par l'utilisateur qui en a délégué la rédaction).
 
 ## Component Patterns
 

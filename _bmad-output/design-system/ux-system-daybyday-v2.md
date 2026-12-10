@@ -73,7 +73,7 @@ Quatre parcours avec Léa : choisir sa journée, vider sa tête, changement de j
 | Fichier | Contenu | État |
 |---|---|---|
 | [`.working/color-themes-1.html`](.working/color-themes-1.html) | Comparaison interactive de 4 directions, clair/sombre, écrans Today / Backlog / Édition | direction Indigo nuit retenue |
-| [`.working/screens-2.html`](.working/screens-2.html) | Maquette interactive des nouveaux écrans : Today avec encouragements et fin de journée, tuile « Et celle-là ? », Suivi semaine/mois, Réglages (rappels, synchronisation), premier lancement ; clair/sombre | à valider avec l'utilisateur |
+| [`.working/screens-2.html`](.working/screens-2.html) | Maquette interactive des nouveaux écrans : Today avec encouragements et fin de journée, tuile « Et celle-là ? », Suivi semaine/mois, Réglages (rappels, synchronisation), premier lancement ; clair/sombre | validée (textes et animations délégués à Sally) |
 
 Les contrats `DESIGN.md` et `EXPERIENCE.md` l'emportent sur toute maquette en cas de conflit.
 
