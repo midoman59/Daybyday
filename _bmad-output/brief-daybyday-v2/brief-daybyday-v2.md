@@ -84,15 +84,15 @@ Si ça marche, DayByDay reste un petit carnet joyeux : un coin « Un jour » pou
 
 - **Backlog** : la tuile « Et celle-là ? » est retenue.
 - **Rappels** : 9 h le matin, 17 h 50 le soir.
+- **Suivi, journée sans élément** : elle compte comme « pas faite » (case vide), parce qu'une journée sans tâche n'existe pas pour le créateur.
+- **Suivi, historique** : conservé **un an**, puis purgé.
 - **Messages d'encouragement** : une dizaine de variantes courtes, tirées au sort, validées par le créateur ; les textes seront écrits avec Sally.
 
 ## Open questions
 
 | # | Question | Proposition de Mary | À décider par |
 |---|---|---|---|
-| 1 | Suivi : comment compter une journée avec uniquement des routines, ou sans aucun élément ? | Journée vide = case neutre, pas « ratée » [ASSUMPTION] | Créateur |
-| 2 | Durée de conservation du résumé quotidien | Illimitée (quelques octets par jour) [ASSUMPTION] | Créateur |
-| 3 | Pile technique : Cloudflare Workers + D1 + cron, synchronisation « dernier écrit gagne » | Faire valider par Winston ; les chiffres de la recherche ne sont pas vérifiés sur les pages officielles ; rappel iPad non garanti à 100 % | Winston |
-| 4 | Mise à jour de la charte pour Suivi, rappels, code de synchronisation, tuile « Et celle-là ? » | Passer par Sally | Sally |
+| 1 | Pile technique : Cloudflare Workers + D1 + cron, synchronisation « dernier écrit gagne » | Faire valider par Winston ; les chiffres de la recherche ne sont pas vérifiés sur les pages officielles ; rappel iPad non garanti à 100 % | Winston |
+| 2 | Mise à jour de la charte pour Suivi, rappels, code de synchronisation, tuile « Et celle-là ? » | Passer par Sally | Sally |
 
 **Prochaines étapes suggérées :** Winston (architecture sync et push) → Sally (mise à jour de la charte) → Sofia (découpage en tickets) → implémentation.
