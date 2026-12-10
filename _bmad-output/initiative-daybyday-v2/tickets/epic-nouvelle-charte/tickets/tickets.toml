@@ -1,0 +1,27 @@
+[[entry]]
+id = 1
+type = "story"
+title = "L'app s'ouvre dans la nouvelle charte, clair et sombre"
+description = "Les couleurs, la police, les icônes Lucide et le thème Auto, Clair ou Sombre de la charte remplacent le thème noir et blanc, avec un écran Réglages › Apparence."
+verify = "L'app installée suit le thème du téléphone, bascule en Clair ou Sombre depuis Réglages, et ne montre plus aucune icône Material ni police Roboto, hors-ligne compris."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05"]
+invariants = ["INV-3", "INV-4"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "_bmad-output/design-system/.working/screens-2.html", "daybyday-web/src/styles.scss"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Today, Backlog et Édition en tuiles avec navigation flottante"
+description = "Les trois écrans existants adoptent la grille bento et la pilule de navigation, avec les mêmes fonctions qu'en V1."
+verify = "Sur un téléphone de 360 px et sur bureau, les trois écrans affichent les tuiles de la charte, tous les boutons mesurent au moins 44 px, et chaque action de la V1 fonctionne."
+covers = ["E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11"]
+invariants = ["INV-2", "INV-3", "INV-4"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "_bmad-output/design-system/.working/screens-2.html", "_bmad-output/design-system/.working/color-themes-1.html"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true

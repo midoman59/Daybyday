@@ -85,3 +85,4 @@ Seuil unique tiré du brief ; Passable et Excellent non définis.
 - Assumption : seuils de réussite proposés par Mary dans le brief, non encore confirmés par le créateur.
 - Assumption : les chiffres de quotas Cloudflare ne sont pas vérifiés sur les pages officielles ; le spike de E06 les teste.
 - Decision (2026-12-10) : textes d'encouragement et confettis validés par le créateur, rédaction déléguée à Sally ; Angular Material conservé.
+- Decision (2026-12-10) : ordre approuvé par le créateur, avec la preuve technique du serveur lancée tout de suite en parallèle du lot 1. Seuls le lot 1 et la preuve technique sont détaillés maintenant (recommandation Sofia pour Amelia : des critères d'acceptation frais, lot par lot). Brief, recherche, architecture et charte restent à leur place.

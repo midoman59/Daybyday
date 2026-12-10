@@ -46,7 +46,7 @@ title = "Synchronisation entre mes appareils"
 description = "Une preuve technique valide le serveur gratuit, puis la même liste se synchronise entre Android, iPad et PC par code secret, avec réglages et pastille d'état."
 covers = ["E06"]
 okrs = ["OKR-4", "OKR-5"]
-after = [{ epic = 3, needs = "le journal par jour et ses enregistrements horodatés" }, { epic = 1, needs = "l'écran Réglages dans la charte" }]
+# Pas d'`after` au niveau du lot : la preuve technique démarre tout de suite. Les stories de synchronisation, à détailler plus tard, dépendront du lot 3 (journal) et du lot 1 (Réglages).
 
 [[epic]]
 id = 7

@@ -1,0 +1,12 @@
+[[entry]]
+id = 1
+type = "spike"
+title = "Le serveur gratuit tient-il les notifications, le cron et les quotas ?"
+description = "Un prototype Cloudflare prouve ou réfute l'envoi de notifications Android, le cron, les quotas gratuits et l'absence de carte bancaire, avant de construire la synchronisation."
+verify = "Le prototype envoie une notification à l'Android du créateur et la décision de pile est enregistrée."
+covers = []
+context = ["_bmad-output/arch-daybyday-v2/arch-daybyday-v2.md", "_bmad-output/research-sync-et-push-gratuits-daybyday/research-sync-et-push-gratuits-daybyday.md"]
+after = []
+hitl = true
+risk = "high"
+refine = true
