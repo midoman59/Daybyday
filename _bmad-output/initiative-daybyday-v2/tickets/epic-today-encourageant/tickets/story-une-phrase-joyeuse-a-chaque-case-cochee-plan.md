@@ -3,7 +3,7 @@ title: 'Une phrase joyeuse à chaque case cochée'
 type: feature
 ticket: 'story-une-phrase-joyeuse-a-chaque-case-cochee'
 created: '2026-12-10'
-status: built
+status: done
 baseline_revision: '85c2d8ecb87824e4451ed664ea411500059c4d74'
 route: full
 route_source: auto

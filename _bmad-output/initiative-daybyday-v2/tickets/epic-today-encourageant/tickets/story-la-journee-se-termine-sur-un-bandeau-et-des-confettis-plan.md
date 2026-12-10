@@ -3,7 +3,7 @@ title: 'La journée se termine sur un bandeau et des confettis'
 type: feature
 ticket: 'story-la-journee-se-termine-sur-un-bandeau-et-des-confettis'
 created: '2026-12-10'
-status: built
+status: done
 baseline_revision: 'b321441aef9c69a04e5178805c8435e58d03039e'
 route: full
 route_source: auto

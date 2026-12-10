@@ -1,6 +1,7 @@
 ---
 tracker_id: ""
 type: epic
+status: done
 title: "Today focalisé et encourageant"
 parent: initiative-daybyday-v2
 covers: [E02]
