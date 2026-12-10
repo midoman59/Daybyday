@@ -4,13 +4,18 @@
       <span class="page-header__eyebrow">{{ dateLabel }}</span>
       <h1>Today</h1>
     </div>
-    <a mat-icon-button routerLink="/backlog" aria-label="Backlog">
-      <span class="material-symbols-rounded">inventory_2</span>
-    </a>
+    <div class="page-header__actions">
+      <a mat-icon-button routerLink="/backlog" aria-label="Backlog">
+        <lucide-icon [img]="icons.Inbox" [size]="24" aria-hidden="true"></lucide-icon>
+      </a>
+      <a mat-icon-button routerLink="/settings" aria-label="Réglages">
+        <lucide-icon [img]="icons.Settings" [size]="24" aria-hidden="true"></lucide-icon>
+      </a>
+    </div>
   </header>
 
   <form class="quick-add" (ngSubmit)="quickAdd()">
-    <span class="material-symbols-rounded quick-add__icon">add</span>
+    <lucide-icon [img]="icons.Plus" [size]="20" aria-hidden="true" class="quick-add__icon"></lucide-icon>
     <input
       type="text"
       class="quick-add__input"
@@ -22,7 +27,7 @@
   </form>
 
   <a mat-stroked-button routerLink="/today/add" class="from-backlog-btn">
-    <span class="material-symbols-rounded">playlist_add</span>
+    <lucide-icon [img]="icons.ListPlus" [size]="24" aria-hidden="true"></lucide-icon>
     Depuis le backlog
   </a>
 
@@ -35,10 +40,10 @@
           <mat-checkbox [checked]="row.done" (change)="toggleDone(row.itemId)"></mat-checkbox>
           <span class="today-item__name">{{ row.item.name }}</span>
           @if (row.item.type === 'habit') {
-            <span class="material-symbols-rounded today-item__habit-icon" title="Habitude">autorenew</span>
+            <lucide-icon [img]="icons.Repeat" [size]="16" role="img" aria-label="Habitude" class="today-item__habit-icon"></lucide-icon>
           }
           <button mat-icon-button class="today-item__remove" (click)="remove(row.itemId)" aria-label="Retirer de aujourd'hui">
-            <span class="material-symbols-rounded">close</span>
+            <lucide-icon [img]="icons.X" [size]="24" aria-hidden="true"></lucide-icon>
           </button>
         </li>
       }

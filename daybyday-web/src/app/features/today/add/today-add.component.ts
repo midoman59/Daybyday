@@ -2,19 +2,20 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { LucideAngularModule, ArrowLeft, Search, Plus } from 'lucide-angular';
 import { DayByDayStoreService } from '../../../core/services/day-by-day-store.service';
 
 const WEEKDAY_LABELS = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
 
 @Component({
   selector: 'app-today-add',
-  imports: [FormsModule, RouterLink, MatButtonModule, MatIconModule],
+  imports: [FormsModule, RouterLink, MatButtonModule, LucideAngularModule],
   templateUrl: './today-add.component.html',
   styleUrl: './today-add.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodayAddComponent {
+  protected readonly icons = { ArrowLeft, Search, Plus };
   private readonly store = inject(DayByDayStoreService);
 
   readonly query = signal('');

@@ -1,16 +1,16 @@
 <div class="page">
   <header class="page-header">
     <a mat-icon-button routerLink="/today" class="back-btn" aria-label="Retour à Today">
-      <span class="material-symbols-rounded">arrow_back</span>
+      <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
     </a>
     <h1>Backlog</h1>
     <a mat-icon-button routerLink="/backlog/new" aria-label="Ajouter au backlog">
-      <span class="material-symbols-rounded">add</span>
+      <lucide-icon [img]="icons.Plus" [size]="24" aria-hidden="true"></lucide-icon>
     </a>
   </header>
 
   <div class="search">
-    <span class="material-symbols-rounded search__icon">search</span>
+    <lucide-icon [img]="icons.Search" [size]="20" aria-hidden="true" class="search__icon"></lucide-icon>
     <input
       type="text"
       class="search__input"
@@ -26,9 +26,13 @@
     <ul class="backlog-list">
       @for (item of items(); track item.id) {
         <li class="backlog-row">
-          <span class="material-symbols-rounded backlog-row__type-icon">
-            {{ item.type === 'habit' ? 'autorenew' : 'radio_button_unchecked' }}
-          </span>
+          <lucide-icon
+            [img]="item.type === 'habit' ? icons.Repeat : icons.Circle"
+            [size]="16"
+            role="img"
+            [attr.aria-label]="item.type === 'habit' ? 'Habitude' : 'Tâche'"
+            class="backlog-row__type-icon"
+          ></lucide-icon>
           <div class="backlog-row__info">
             <span class="backlog-row__name">{{ item.name }}</span>
             @if (item.type === 'habit') {
@@ -36,10 +40,10 @@
             }
           </div>
           <a mat-icon-button [routerLink]="['/backlog', item.id, 'edit']" aria-label="Modifier">
-            <span class="material-symbols-rounded">edit</span>
+            <lucide-icon [img]="icons.Pencil" [size]="24" aria-hidden="true"></lucide-icon>
           </a>
           <button mat-icon-button (click)="remove(item)" aria-label="Supprimer">
-            <span class="material-symbols-rounded">delete</span>
+            <lucide-icon [img]="icons.Trash2" [size]="24" aria-hidden="true"></lucide-icon>
           </button>
         </li>
       }

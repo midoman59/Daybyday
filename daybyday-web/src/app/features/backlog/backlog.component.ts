@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { LucideAngularModule, ArrowLeft, Plus, Search, Repeat, Circle, Pencil, Trash2 } from 'lucide-angular';
 import { DayByDayStoreService } from '../../core/services/day-by-day-store.service';
 import { Item } from '../../core/models/item.model';
 
@@ -10,12 +10,13 @@ const WEEKDAY_LABELS = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
 
 @Component({
   selector: 'app-backlog',
-  imports: [FormsModule, RouterLink, MatButtonModule, MatIconModule],
+  imports: [FormsModule, RouterLink, MatButtonModule, LucideAngularModule],
   templateUrl: './backlog.component.html',
   styleUrl: './backlog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BacklogComponent {
+  protected readonly icons = { ArrowLeft, Plus, Search, Repeat, Circle, Pencil, Trash2 };
   private readonly store = inject(DayByDayStoreService);
 
   readonly query = signal('');

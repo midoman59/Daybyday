@@ -19,6 +19,11 @@
     text-transform: capitalize;
   }
 
+  &__actions {
+    display: flex;
+    gap: var(--dbd-space-1);
+  }
+
   h1 {
     margin: 0;
     font-weight: 700;
@@ -82,7 +87,6 @@
   }
 
   &__habit-icon {
-    font-size: 18px;
     color: var(--mat-sys-on-surface-variant);
   }
 

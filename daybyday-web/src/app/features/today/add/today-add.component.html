@@ -1,12 +1,12 @@
 <div class="page">
   <a mat-icon-button routerLink="/today" class="back-btn" aria-label="Retour à Today">
-    <span class="material-symbols-rounded">arrow_back</span>
+    <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
   </a>
 
   <h1>Depuis le backlog</h1>
 
   <div class="search">
-    <span class="material-symbols-rounded search__icon">search</span>
+    <lucide-icon [img]="icons.Search" [size]="20" aria-hidden="true" class="search__icon"></lucide-icon>
     <input
       type="text"
       class="search__input"
@@ -29,7 +29,7 @@
             }
           </div>
           <button mat-icon-button (click)="add(item.id)" aria-label="Ajouter à aujourd'hui">
-            <span class="material-symbols-rounded">add_circle</span>
+            <lucide-icon [img]="icons.Plus" [size]="24" aria-hidden="true"></lucide-icon>
           </button>
         </li>
       }

@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatIconModule } from '@angular/material/icon';
+import { LucideAngularModule, Inbox, Settings, Plus, ListPlus, Repeat, X } from 'lucide-angular';
 import { DayByDayStoreService } from '../../core/services/day-by-day-store.service';
 import { Item } from '../../core/models/item.model';
 
@@ -15,12 +15,13 @@ interface TodayRow {
 
 @Component({
   selector: 'app-today',
-  imports: [FormsModule, RouterLink, MatButtonModule, MatCheckboxModule, MatIconModule],
+  imports: [FormsModule, RouterLink, MatButtonModule, MatCheckboxModule, LucideAngularModule],
   templateUrl: './today.component.html',
   styleUrl: './today.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodayComponent {
+  protected readonly icons = { Inbox, Settings, Plus, ListPlus, Repeat, X };
   private readonly store = inject(DayByDayStoreService);
 
   readonly dateLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());

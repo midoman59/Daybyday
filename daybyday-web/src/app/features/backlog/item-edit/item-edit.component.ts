@@ -4,19 +4,20 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatIconModule } from '@angular/material/icon';
+import { LucideAngularModule, ArrowLeft, Check } from 'lucide-angular';
 import { DayByDayStoreService } from '../../../core/services/day-by-day-store.service';
 import { ItemType } from '../../../core/models/item.model';
 import { DayPickerComponent } from '../../../shared/day-picker/day-picker.component';
 
 @Component({
   selector: 'app-item-edit',
-  imports: [FormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule, DayPickerComponent],
+  imports: [FormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, LucideAngularModule, DayPickerComponent],
   templateUrl: './item-edit.component.html',
   styleUrl: './item-edit.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ItemEditComponent {
+  protected readonly icons = { ArrowLeft, Check };
   private readonly store = inject(DayByDayStoreService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

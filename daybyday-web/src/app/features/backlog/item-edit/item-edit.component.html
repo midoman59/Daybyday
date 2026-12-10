@@ -1,6 +1,6 @@
 <div class="page">
   <a mat-icon-button routerLink="/backlog" class="back-btn" aria-label="Retour au backlog">
-    <span class="material-symbols-rounded">arrow_back</span>
+    <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
   </a>
 
   <h1>{{ isEditing ? 'Modifier' : 'Ajouter au backlog' }}</h1>
@@ -30,7 +30,7 @@
 
   <div class="actions">
     <button mat-fab extended color="primary" [disabled]="!canSave" (click)="save()">
-      <span class="material-symbols-rounded">check</span>
+      <lucide-icon [img]="icons.Check" [size]="24" aria-hidden="true"></lucide-icon>
       Enregistrer
     </button>
   </div>

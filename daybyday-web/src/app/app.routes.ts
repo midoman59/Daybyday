@@ -22,5 +22,9 @@ export const routes: Routes = [
     path: 'backlog/:id/edit',
     loadComponent: () => import('./features/backlog/item-edit/item-edit.component').then((m) => m.ItemEditComponent),
   },
+  {
+    path: 'settings',
+    loadComponent: () => import('./features/settings/settings.component').then((m) => m.SettingsComponent),
+  },
   { path: '**', redirectTo: 'today' },
 ];
