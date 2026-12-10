@@ -1,7 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { TodayComponent } from './today.component';
+import { ENCOURAGEMENTS } from './encouragement';
 import { DayByDayStoreService } from '../../core/services/day-by-day-store.service';
 
 describe('TodayComponent', () => {
@@ -91,5 +92,87 @@ describe('TodayComponent', () => {
     fixture.componentInstance.quickAddName.set('   ');
     fixture.componentInstance.quickAdd();
     expect(store.backlog().length).toBe(0);
+  });
+
+  describe('bulle d\'encouragement', () => {
+    const boxes = (el: HTMLElement) => Array.from(el.querySelectorAll('input[type="checkbox"]')) as HTMLInputElement[];
+    const bubble = (el: HTMLElement) => el.querySelector('.encourage__bubble');
+
+    it('expose une région aria-live polie présente dès le départ, sans bulle', () => {
+      const el: HTMLElement = create().nativeElement;
+      const live = el.querySelector('.encourage');
+      expect(live?.getAttribute('aria-live')).toBe('polite');
+      expect(bubble(el)).toBeNull();
+    });
+
+    it('affiche une phrase validée à la coche puis la retire après 1,8 s', fakeAsync(() => {
+      ['a', 'b', 'c'].forEach((n) => store.addNewTaskToToday(n));
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].click();
+      fixture.detectChanges();
+      expect(ENCOURAGEMENTS).toContain(bubble(el)?.textContent?.trim() ?? '');
+      expect(bubble(el)?.closest('[aria-live="polite"]')).not.toBeNull();
+      tick(1799);
+      fixture.detectChanges();
+      expect(bubble(el)).not.toBeNull();
+      tick(1);
+      fixture.detectChanges();
+      expect(bubble(el)).toBeNull();
+    }));
+
+    it('n\'affiche rien à la décoche et ne déplace pas le focus', fakeAsync(() => {
+      store.addNewTaskToToday('a');
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].focus();
+      boxes(el)[0].click();
+      fixture.detectChanges();
+      tick(1800);
+      fixture.detectChanges();
+      expect(bubble(el)).toBeNull();
+      boxes(el)[0].click();
+      fixture.detectChanges();
+      expect(bubble(el)).toBeNull();
+      expect(document.activeElement).toBe(boxes(el)[0]);
+    }));
+
+    it('remplace la bulle à une coche rapprochée et relance les 1,8 s', fakeAsync(() => {
+      ['a', 'b'].forEach((n) => store.addNewTaskToToday(n));
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].click();
+      fixture.detectChanges();
+      const first = bubble(el)?.textContent?.trim();
+      tick(1000);
+      boxes(el)[1].click();
+      fixture.detectChanges();
+      expect(el.querySelectorAll('.encourage__bubble').length).toBe(1);
+      expect(bubble(el)?.textContent?.trim()).not.toBe(first);
+      tick(1799);
+      fixture.detectChanges();
+      expect(bubble(el)).not.toBeNull();
+      tick(1);
+      fixture.detectChanges();
+      expect(bubble(el)).toBeNull();
+    }));
+
+    it('ne répète jamais la même phrase sur dix coches consécutives', fakeAsync(() => {
+      store.addNewTaskToToday('a');
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      let previous: string | undefined;
+      for (let i = 0; i < 10; i++) {
+        boxes(el)[0].click(); // coche
+        fixture.detectChanges();
+        const phrase = bubble(el)?.textContent?.trim();
+        expect(phrase).toBeTruthy();
+        expect(phrase).not.toBe(previous);
+        previous = phrase;
+        boxes(el)[0].click(); // décoche
+        fixture.detectChanges();
+      }
+      tick(1800);
+    }));
   });
 });

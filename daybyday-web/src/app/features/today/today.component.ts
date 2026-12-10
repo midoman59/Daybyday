@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LucideAngularModule, Settings, Plus, ListPlus, Repeat, X, Check } from 'lucide-angular';
 import { DayByDayStoreService } from '../../core/services/day-by-day-store.service';
 import { Item } from '../../core/models/item.model';
+import { ENCOURAGEMENT_DURATION_MS, pickEncouragement } from './encouragement';
 
 interface TodayRow {
   itemId: string;
@@ -21,7 +22,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
   styleUrl: './today.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TodayComponent {
+export class TodayComponent implements OnDestroy {
   protected readonly icons = { Settings, Plus, ListPlus, Repeat, X, Check };
   protected readonly ringRadius = RING_RADIUS;
   protected readonly ringCircumference = RING_CIRCUMFERENCE;
@@ -31,6 +32,10 @@ export class TodayComponent {
   readonly dateLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
   readonly quickAddName = signal('');
   readonly composerOpen = signal(false);
+  /** Phrase de la bulle d'encouragement, `null` quand elle est retirée. */
+  readonly bubble = signal<string | null>(null);
+  private lastPhrase: string | null = null;
+  private bubbleTimer: ReturnType<typeof setTimeout> | undefined;
 
   readonly rows = computed<TodayRow[]>(() =>
     this.store
@@ -76,7 +81,23 @@ export class TodayComponent {
   }
 
   toggleDone(itemId: string): void {
+    const wasDone = this.rows().find((row) => row.itemId === itemId)?.done ?? true;
     this.store.toggleDone(itemId);
+    if (!wasDone) {
+      this.showEncouragement();
+    }
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.bubbleTimer);
+  }
+
+  /** Remplace la bulle courante et relance les 1,8 s (E02-REQ-06). */
+  private showEncouragement(): void {
+    clearTimeout(this.bubbleTimer);
+    this.lastPhrase = pickEncouragement(this.lastPhrase);
+    this.bubble.set(this.lastPhrase);
+    this.bubbleTimer = setTimeout(() => this.bubble.set(null), ENCOURAGEMENT_DURATION_MS);
   }
 
   remove(itemId: string): void {

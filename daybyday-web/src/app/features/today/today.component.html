@@ -86,4 +86,10 @@
       </span>
     </a>
   </div>
+
+  <div class="encourage" aria-live="polite" aria-atomic="true">
+    @if (bubble(); as phrase) {
+      <p class="encourage__bubble">{{ phrase }}</p>
+    }
+  </div>
 </main>

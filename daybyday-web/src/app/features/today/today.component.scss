@@ -187,3 +187,44 @@
     color: var(--dbd-ink-muted);
   }
 }
+
+// Bulle d'encouragement : pilule ink sur background, au-dessus de la navigation flottante (≈ 62 px de haut).
+// La région live reste dans le DOM ; la bulle ne reçoit aucun toucher.
+.encourage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + 62px + 12px + env(safe-area-inset-bottom, 0px));
+  z-index: 11;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--dbd-space-4);
+  pointer-events: none;
+
+  &__bubble {
+    margin: 0;
+    max-width: 100%;
+    padding: var(--dbd-space-3) var(--dbd-space-4);
+    border-radius: var(--dbd-radius-full);
+    background: var(--dbd-ink);
+    color: var(--dbd-background);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    animation: encourage-in 0.15s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes encourage-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
