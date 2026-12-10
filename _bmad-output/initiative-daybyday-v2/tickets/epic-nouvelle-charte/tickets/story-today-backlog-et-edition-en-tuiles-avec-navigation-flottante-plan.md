@@ -3,7 +3,7 @@ title: 'Today, Backlog et Édition en tuiles avec navigation flottante'
 type: feature
 ticket: story-today-backlog-et-edition-en-tuiles-avec-navigation-flottante
 created: '2026-12-10'
-status: built
+status: done
 baseline_revision: '1e6f78fb25413c2df0ba71cb106fa841853360ac'
 route: full
 route_source: auto

@@ -3,7 +3,7 @@ title: "L'app s'ouvre dans la nouvelle charte, clair et sombre"
 type: feature
 ticket: story-l-app-s-ouvre-dans-la-nouvelle-charte-clair-et-sombre
 created: '2026-12-10'
-status: built
+status: done
 baseline_revision: 'd5f05c7f41bbc69612594b0e7ee4e9bbfcbdd40a'
 route: full
 route_source: auto
