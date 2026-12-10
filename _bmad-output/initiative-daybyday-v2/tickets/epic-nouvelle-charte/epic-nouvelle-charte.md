@@ -1,6 +1,7 @@
 ---
 tracker_id: ""
 type: epic
+status: done
 title: "Nouvelle charte sur les écrans existants"
 parent: initiative-daybyday-v2
 covers: [E01]
