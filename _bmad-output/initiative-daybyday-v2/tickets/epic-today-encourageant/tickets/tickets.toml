@@ -1,0 +1,40 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Une phrase joyeuse à chaque case cochée"
+description = "Chaque fois que l'utilisateur coche une case sur Today, une bulle affiche 1,8 s une des dix phrases validées, jamais deux fois la même d'affilée."
+verify = "Sur Today, cocher dix cases de suite affiche dix bulles de 1,8 s sans répétition consécutive ; décocher n'affiche rien ; hors-ligne et avec mouvement réduit, la bulle apparaît quand même."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-06", "E02-REQ-07", "E02-REQ-08", "E02-REQ-09"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-3", "INV-4", "INV-6"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "daybyday-web/src/app/features/today/today.component.ts", "daybyday-web/src/app/features/today/today.component.html"]
+references = [
+  "design — _bmad-output/design-system/DESIGN.md",
+  "design — _bmad-output/design-system/EXPERIENCE.md#voice-and-tone",
+  "design — _bmad-output/design-system/EXPERIENCE.md#accessibility-floor",
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-1, AD-9)",
+]
+after = ["epic-nouvelle-charte"]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "La journée se termine sur un bandeau et des confettis"
+description = "Quand toutes les cases de Today sont cochées, le bandeau « Journée terminée — bravo ! » s'affiche et des confettis tombent environ 3 s, sauf mouvement réduit où seul le bandeau reste."
+verify = "Cocher la dernière case affiche le bandeau et des confettis de 3 s ; décocher retire le bandeau ; avec mouvement réduit activé, le bandeau s'affiche sans aucun confetti."
+covers = ["E02-REQ-10", "E02-REQ-11", "E02-REQ-12", "E02-REQ-13", "E02-REQ-14", "E02-REQ-15"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-3", "INV-4", "INV-5", "INV-6"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "daybyday-web/src/app/features/today/today.component.ts", "daybyday-web/src/app/features/today/today.component.html"]
+references = [
+  "design — _bmad-output/design-system/DESIGN.md",
+  "design — _bmad-output/design-system/EXPERIENCE.md#accessibility-floor",
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-1, AD-9)",
+]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
