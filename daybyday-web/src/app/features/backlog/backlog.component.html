@@ -1,52 +1,61 @@
-<div class="page">
-  <header class="page-header">
-    <a mat-icon-button routerLink="/today" class="back-btn" aria-label="Retour à Today">
-      <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
-    </a>
+<main class="screen">
+  <header class="screen__header">
     <h1>Backlog</h1>
-    <a mat-icon-button routerLink="/backlog/new" aria-label="Ajouter au backlog">
+    <a class="btn-primary btn-primary--round" routerLink="/backlog/new" aria-label="Ajouter au backlog">
       <lucide-icon [img]="icons.Plus" [size]="24" aria-hidden="true"></lucide-icon>
     </a>
   </header>
 
-  <div class="search">
-    <lucide-icon [img]="icons.Search" [size]="20" aria-hidden="true" class="search__icon"></lucide-icon>
-    <input
-      type="text"
-      class="search__input"
-      placeholder="Rechercher dans le backlog..."
-      [ngModel]="query()"
-      (ngModelChange)="query.set($event)"
-    />
-  </div>
+  <div class="bento backlog">
+    <label class="search-pill backlog__search">
+      <lucide-icon [img]="icons.Search" [size]="20" aria-hidden="true"></lucide-icon>
+      <input
+        type="text"
+        placeholder="Rechercher dans le backlog"
+        aria-label="Rechercher dans le backlog"
+        autocomplete="off"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+      />
+    </label>
 
-  @if (items().length === 0) {
-    <p class="empty">Le backlog est vide. Videz votre tête ici.</p>
-  } @else {
-    <ul class="backlog-list">
-      @for (item of items(); track item.id) {
-        <li class="backlog-row">
-          <lucide-icon
-            [img]="item.type === 'habit' ? icons.Repeat : icons.Circle"
-            [size]="16"
-            role="img"
-            [attr.aria-label]="item.type === 'habit' ? 'Habitude' : 'Tâche'"
-            class="backlog-row__type-icon"
-          ></lucide-icon>
-          <div class="backlog-row__info">
-            <span class="backlog-row__name">{{ item.name }}</span>
-            @if (item.type === 'habit') {
-              <span class="backlog-row__days">{{ daysLabel(item.daysOfWeek) }}</span>
-            }
-          </div>
-          <a mat-icon-button [routerLink]="['/backlog', item.id, 'edit']" aria-label="Modifier">
-            <lucide-icon [img]="icons.Pencil" [size]="24" aria-hidden="true"></lucide-icon>
-          </a>
-          <button mat-icon-button (click)="remove(item)" aria-label="Supprimer">
-            <lucide-icon [img]="icons.Trash2" [size]="24" aria-hidden="true"></lucide-icon>
-          </button>
-        </li>
+    <div class="pill-group backlog__filters" role="group" aria-label="Filtrer par type">
+      <button type="button" [attr.aria-pressed]="typeFilter() === 'task'" (click)="toggleFilter('task')">Tâches</button>
+      <button type="button" [attr.aria-pressed]="typeFilter() === 'habit'" (click)="toggleFilter('habit')">Habitudes</button>
+    </div>
+
+    <section class="tile tile--flush span-all" aria-label="Éléments du backlog">
+      @if (isEmpty()) {
+        <p class="empty-note">Votre backlog est vide. Ajoutez ce qui vous passe par la tête.</p>
+      } @else if (items().length === 0) {
+        <p class="empty-note">Aucun résultat.</p>
+      } @else {
+        <ul class="row-list">
+          @for (item of items(); track item.id) {
+            <li class="backlog-row">
+              <lucide-icon
+                [img]="item.type === 'habit' ? icons.Repeat : icons.Circle"
+                [size]="16"
+                role="img"
+                [attr.aria-label]="item.type === 'habit' ? 'Habitude' : 'Tâche'"
+                class="backlog-row__type-icon"
+              ></lucide-icon>
+              <div class="backlog-row__info">
+                <span class="backlog-row__name">{{ item.name }}</span>
+                @if (item.type === 'habit') {
+                  <span class="backlog-row__days t-meta t-muted">{{ daysLabel(item.daysOfWeek) }}</span>
+                }
+              </div>
+              <a class="icon-btn" [routerLink]="['/backlog', item.id, 'edit']" aria-label="Modifier">
+                <lucide-icon [img]="icons.Pencil" [size]="20" aria-hidden="true"></lucide-icon>
+              </a>
+              <button type="button" class="icon-btn" (click)="remove(item)" aria-label="Supprimer">
+                <lucide-icon [img]="icons.Trash2" [size]="20" aria-hidden="true"></lucide-icon>
+              </button>
+            </li>
+          }
+        </ul>
       }
-    </ul>
-  }
-</div>
+    </section>
+  </div>
+</main>

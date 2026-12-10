@@ -4,7 +4,7 @@
       type="button"
       class="day-picker__btn"
       [class.day-picker__btn--selected]="isSelected(day.value)"
-      matRipple
+      [attr.aria-label]="day.name"
       (click)="toggle(day.value)"
       [attr.aria-pressed]="isSelected(day.value)"
     >

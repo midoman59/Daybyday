@@ -1,38 +1,50 @@
-<div class="page">
-  <a mat-icon-button routerLink="/today" class="back-btn" aria-label="Retour à Today">
-    <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
-  </a>
+<main class="screen">
+  <header class="screen__header">
+    <a class="icon-btn" routerLink="/today" aria-label="Retour à Today">
+      <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
+    </a>
+    <h1>Depuis le backlog</h1>
+  </header>
 
-  <h1>Depuis le backlog</h1>
+  <div class="bento">
+    <label class="search-pill pick__search">
+      <lucide-icon [img]="icons.Search" [size]="20" aria-hidden="true"></lucide-icon>
+      <input
+        type="text"
+        placeholder="Rechercher dans le backlog"
+        aria-label="Rechercher dans le backlog"
+        autocomplete="off"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+      />
+    </label>
 
-  <div class="search">
-    <lucide-icon [img]="icons.Search" [size]="20" aria-hidden="true" class="search__icon"></lucide-icon>
-    <input
-      type="text"
-      class="search__input"
-      placeholder="Rechercher..."
-      [ngModel]="query()"
-      (ngModelChange)="query.set($event)"
-    />
-  </div>
-
-  @if (availableItems().length === 0) {
-    <p class="empty">Rien à ajouter — tout est déjà dans aujourd'hui, ou le backlog est vide.</p>
-  } @else {
-    <ul class="pick-list">
-      @for (item of availableItems(); track item.id) {
-        <li class="pick-row">
-          <div class="pick-row__info">
-            <span class="pick-row__name">{{ item.name }}</span>
-            @if (item.type === 'habit') {
-              <span class="pick-row__days">{{ daysLabel(item.daysOfWeek) }}</span>
-            }
-          </div>
-          <button mat-icon-button (click)="add(item.id)" aria-label="Ajouter à aujourd'hui">
-            <lucide-icon [img]="icons.Plus" [size]="24" aria-hidden="true"></lucide-icon>
-          </button>
-        </li>
+    <section class="tile tile--flush span-all" aria-label="Éléments à ajouter">
+      @if (availableItems().length === 0) {
+        @if (backlogIsEmpty()) {
+          <p class="empty-note">Votre backlog est vide.</p>
+        } @else if (query().trim()) {
+          <p class="empty-note">Aucun résultat.</p>
+        } @else {
+          <p class="empty-note">Tout est déjà dans Today.</p>
+        }
+      } @else {
+        <ul class="row-list">
+          @for (item of availableItems(); track item.id) {
+            <li class="pick-row">
+              <div class="pick-row__info">
+                <span class="pick-row__name">{{ item.name }}</span>
+                @if (item.type === 'habit') {
+                  <span class="t-meta t-muted">{{ daysLabel(item.daysOfWeek) }}</span>
+                }
+              </div>
+              <button type="button" class="icon-btn" (click)="add(item.id)" aria-label="Ajouter à aujourd'hui">
+                <lucide-icon [img]="icons.Plus" [size]="24" aria-hidden="true"></lucide-icon>
+              </button>
+            </li>
+          }
+        </ul>
       }
-    </ul>
-  }
-</div>
+    </section>
+  </div>
+</main>

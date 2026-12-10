@@ -1,25 +1,24 @@
 import { ChangeDetectionStrategy, Component, model } from '@angular/core';
-import { MatRippleModule } from '@angular/material/core';
 
 interface DayOption {
   value: number;
   label: string;
+  name: string;
 }
 
 // Affichage lundi -> dimanche, valeurs alignées sur Date#getDay() (0 = dimanche).
 const DAY_OPTIONS: DayOption[] = [
-  { value: 1, label: 'L' },
-  { value: 2, label: 'M' },
-  { value: 3, label: 'M' },
-  { value: 4, label: 'J' },
-  { value: 5, label: 'V' },
-  { value: 6, label: 'S' },
-  { value: 0, label: 'D' },
+  { value: 1, label: 'L', name: 'lundi' },
+  { value: 2, label: 'M', name: 'mardi' },
+  { value: 3, label: 'M', name: 'mercredi' },
+  { value: 4, label: 'J', name: 'jeudi' },
+  { value: 5, label: 'V', name: 'vendredi' },
+  { value: 6, label: 'S', name: 'samedi' },
+  { value: 0, label: 'D', name: 'dimanche' },
 ];
 
 @Component({
   selector: 'app-day-picker',
-  imports: [MatRippleModule],
   templateUrl: './day-picker.component.html',
   styleUrl: './day-picker.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,14 @@
+<nav class="nav" aria-label="Navigation principale">
+  @for (dest of destinations; track dest.path) {
+    <a
+      class="nav__link"
+      [routerLink]="dest.path"
+      routerLinkActive="nav__link--active"
+      ariaCurrentWhenActive="page"
+      [attr.aria-label]="dest.label"
+    >
+      <lucide-icon [img]="dest.icon" [size]="20" aria-hidden="true"></lucide-icon>
+      <span class="nav__label">{{ dest.label }}</span>
+    </a>
+  }
+</nav>

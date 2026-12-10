@@ -3,6 +3,7 @@
 // composants Material les héritent, et sur des variables --dbd-* pour les écrans maison.
 @use 'sass:map';
 @use '@angular/material' as mat;
+@use 'bento';
 
 $light: (
   background: #f5f6fc,
@@ -120,6 +121,8 @@ html {
     --dbd-space-5: 24px;
     --dbd-space-6: 32px;
 
+    --dbd-nav-shadow: 0 8px 24px rgba(18, 20, 43, 0.12);
+
     color-scheme: light;
     @include palette($light);
   }
@@ -129,12 +132,14 @@ html {
 @media (prefers-color-scheme: dark) {
   html:not([data-theme='light']) {
     color-scheme: dark;
+    --dbd-nav-shadow: none;
     @include palette($dark);
   }
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
+  --dbd-nav-shadow: none;
   @include palette($dark);
 }
 

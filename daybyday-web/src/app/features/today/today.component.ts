@@ -1,9 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { LucideAngularModule, Inbox, Settings, Plus, ListPlus, Repeat, X } from 'lucide-angular';
+import { LucideAngularModule, Settings, Plus, ListPlus, Repeat, X, Check } from 'lucide-angular';
 import { DayByDayStoreService } from '../../core/services/day-by-day-store.service';
 import { Item } from '../../core/models/item.model';
 
@@ -13,19 +11,26 @@ interface TodayRow {
   item: Item;
 }
 
+const RING_RADIUS = 30;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
 @Component({
   selector: 'app-today',
-  imports: [FormsModule, RouterLink, MatButtonModule, MatCheckboxModule, LucideAngularModule],
+  imports: [FormsModule, RouterLink, LucideAngularModule],
   templateUrl: './today.component.html',
   styleUrl: './today.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodayComponent {
-  protected readonly icons = { Inbox, Settings, Plus, ListPlus, Repeat, X };
+  protected readonly icons = { Settings, Plus, ListPlus, Repeat, X, Check };
+  protected readonly ringRadius = RING_RADIUS;
+  protected readonly ringCircumference = RING_CIRCUMFERENCE;
   private readonly store = inject(DayByDayStoreService);
+  private readonly composerInput = viewChild<ElementRef<HTMLInputElement>>('composerInput');
 
   readonly dateLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
   readonly quickAddName = signal('');
+  readonly composerOpen = signal(false);
 
   readonly rows = computed<TodayRow[]>(() =>
     this.store
@@ -36,6 +41,30 @@ export class TodayComponent {
       })
       .filter((row): row is TodayRow => row !== null),
   );
+
+  readonly total = computed(() => this.rows().length);
+  readonly doneCount = computed(() => this.rows().filter((row) => row.done).length);
+  readonly ringOffset = computed(() => {
+    const total = this.total();
+    return total === 0 ? RING_CIRCUMFERENCE : RING_CIRCUMFERENCE * (1 - this.doneCount() / total);
+  });
+
+  /** Éléments du backlog encore ajoutables à Today. */
+  readonly pickableCount = computed(() => {
+    const todayIds = new Set(this.store.today().map((entry) => entry.itemId));
+    return this.store.backlog().filter((item) => !todayIds.has(item.id)).length;
+  });
+
+  openComposer(): void {
+    this.composerOpen.set(true);
+    // Le champ n'existe qu'après le rendu : on lui donne le focus au tick suivant.
+    setTimeout(() => this.composerInput()?.nativeElement.focus());
+  }
+
+  closeComposer(): void {
+    this.composerOpen.set(false);
+    this.quickAddName.set('');
+  }
 
   quickAdd(): void {
     const name = this.quickAddName().trim();

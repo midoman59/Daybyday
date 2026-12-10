@@ -1,37 +1,47 @@
-<div class="page">
-  <a mat-icon-button routerLink="/backlog" class="back-btn" aria-label="Retour au backlog">
-    <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
-  </a>
+<main class="screen screen--form">
+  <header class="screen__header">
+    <a class="icon-btn" routerLink="/backlog" aria-label="Retour au backlog">
+      <lucide-icon [img]="icons.ArrowLeft" [size]="24" aria-hidden="true"></lucide-icon>
+    </a>
+    <h1>{{ isEditing ? 'Modifier' : 'Nouvel élément' }}</h1>
+  </header>
 
-  <h1>{{ isEditing ? 'Modifier' : 'Ajouter au backlog' }}</h1>
+  <div class="bento edit">
+    @if (!isEditing) {
+      <div class="pill-group span-all" role="group" aria-label="Type d'élément">
+        <button type="button" [attr.aria-pressed]="type() === 'task'" (click)="type.set('task')">Tâche</button>
+        <button type="button" [attr.aria-pressed]="type() === 'habit'" (click)="type.set('habit')">Habitude</button>
+      </div>
+    }
 
-  @if (!isEditing) {
-    <div class="type-toggle" role="group" aria-label="Type d'élément">
-      <button type="button" class="type-toggle__btn" [class.type-toggle__btn--selected]="type() === 'task'" (click)="type.set('task')">
-        Task
-      </button>
-      <button type="button" class="type-toggle__btn" [class.type-toggle__btn--selected]="type() === 'habit'" (click)="type.set('habit')">
-        Habit
+    <div class="tile edit__field span-all">
+      <label class="t-meta t-muted" for="item-name">Nom</label>
+      <input
+        id="item-name"
+        class="edit__input"
+        type="text"
+        autocomplete="off"
+        placeholder="Ex : Appeler le plombier"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+      />
+    </div>
+
+    @if (type() === 'habit') {
+      <div class="tile edit__field span-all">
+        <span class="t-meta t-muted" id="days-label">Jours prévus</span>
+        <app-day-picker [value]="daysOfWeek()" (valueChange)="daysOfWeek.set($event)" />
+        @if (daysOfWeek().length === 0) {
+          <p class="t-meta t-muted edit__hint">Choisissez au moins un jour.</p>
+        }
+      </div>
+    }
+
+    <div class="edit__actions span-all">
+      <button type="button" class="btn-primary" [disabled]="!canSave" (click)="save()">
+        <lucide-icon [img]="icons.Check" [size]="24" aria-hidden="true"></lucide-icon>
+        Enregistrer
       </button>
     </div>
-  }
-
-  <mat-form-field appearance="outline">
-    <mat-label>Nom</mat-label>
-    <input matInput type="text" [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Ex: Appeler le plombier" />
-  </mat-form-field>
-
-  @if (type() === 'habit') {
-    <div class="section">
-      <span class="section__label">Jours prévus</span>
-      <app-day-picker [value]="daysOfWeek()" (valueChange)="daysOfWeek.set($event)" />
-    </div>
-  }
-
-  <div class="actions">
-    <button mat-fab extended color="primary" [disabled]="!canSave" (click)="save()">
-      <lucide-icon [img]="icons.Check" [size]="24" aria-hidden="true"></lucide-icon>
-      Enregistrer
-    </button>
   </div>
-</div>
+</main>

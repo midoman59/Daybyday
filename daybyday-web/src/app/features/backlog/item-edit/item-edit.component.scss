@@ -1,66 +1,36 @@
-.page {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 1rem 1rem 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
+.edit {
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dbd-space-2);
+  }
 
-.back-btn {
-  align-self: flex-start;
-}
-
-h1 {
-  margin: 0;
-  font-weight: 500;
-}
-
-mat-form-field {
-  width: 100%;
-}
-
-.type-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-
-  &__btn {
-    height: 2.75rem;
-    border: none;
-    border-radius: 14px;
-    background: var(--mat-sys-surface-container-high);
-    color: var(--mat-sys-on-surface);
+  &__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 var(--dbd-space-4);
+    border: 1px solid var(--dbd-border);
+    border-radius: var(--dbd-radius-md);
+    background: var(--dbd-background);
+    color: var(--dbd-ink);
     font: inherit;
+    font-size: 16px;
     font-weight: 500;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
 
-    &:hover {
-      background: var(--mat-sys-surface-container-highest);
-    }
-
-    &--selected {
-      background: var(--mat-sys-primary);
-      color: var(--mat-sys-on-primary);
+    &::placeholder {
+      color: var(--dbd-ink-muted);
     }
   }
-}
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-
-  &__label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mat-sys-on-surface-variant);
+  &__hint {
+    margin: 0;
   }
-}
 
-.actions {
-  margin-top: 0.5rem;
+  &__actions {
+    display: flex;
+  }
+
+  &__actions .btn-primary {
+    flex: 1;
+  }
 }

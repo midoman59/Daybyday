@@ -1,52 +1,89 @@
-<div class="page">
-  <header class="page-header">
-    <div>
-      <span class="page-header__eyebrow">{{ dateLabel }}</span>
-      <h1>Today</h1>
-    </div>
-    <div class="page-header__actions">
-      <a mat-icon-button routerLink="/backlog" aria-label="Backlog">
-        <lucide-icon [img]="icons.Inbox" [size]="24" aria-hidden="true"></lucide-icon>
-      </a>
-      <a mat-icon-button routerLink="/settings" aria-label="Réglages">
-        <lucide-icon [img]="icons.Settings" [size]="24" aria-hidden="true"></lucide-icon>
-      </a>
-    </div>
+<main class="screen">
+  <header class="screen__header screen__header--end">
+    <a class="icon-btn" routerLink="/settings" aria-label="Réglages">
+      <lucide-icon [img]="icons.Settings" [size]="24" aria-hidden="true"></lucide-icon>
+    </a>
   </header>
 
-  <form class="quick-add" (ngSubmit)="quickAdd()">
-    <lucide-icon [img]="icons.Plus" [size]="20" aria-hidden="true" class="quick-add__icon"></lucide-icon>
-    <input
-      type="text"
-      class="quick-add__input"
-      placeholder="Ajouter une tâche à aujourd'hui..."
-      name="quickAdd"
-      [ngModel]="quickAddName()"
-      (ngModelChange)="quickAddName.set($event)"
-    />
-  </form>
+  <div class="bento today">
+    <section class="tile tile--hero today__hero" aria-labelledby="today-title">
+      <div>
+        <div class="t-meta today__date">{{ dateLabel }}</div>
+        <h1 id="today-title" class="t-display">Aujourd'hui</h1>
+      </div>
+      <div class="ring" role="img" [attr.aria-label]="doneCount() + ' sur ' + total() + ' faites'">
+        <svg viewBox="0 0 72 72" aria-hidden="true">
+          <circle class="ring__track" cx="36" cy="36" [attr.r]="ringRadius" />
+          <circle
+            class="ring__value"
+            cx="36"
+            cy="36"
+            [attr.r]="ringRadius"
+            [attr.stroke-dasharray]="ringCircumference"
+            [attr.stroke-dashoffset]="ringOffset()"
+          />
+        </svg>
+        <span class="ring__text" aria-hidden="true">{{ doneCount() }}/{{ total() }}</span>
+      </div>
+    </section>
 
-  <a mat-stroked-button routerLink="/today/add" class="from-backlog-btn">
-    <lucide-icon [img]="icons.ListPlus" [size]="24" aria-hidden="true"></lucide-icon>
-    Depuis le backlog
-  </a>
+    @if (composerOpen()) {
+      <form class="tile today__composer" (ngSubmit)="quickAdd()" (keydown.escape)="closeComposer()">
+        <input
+          #composerInput
+          type="text"
+          class="today__composer-input"
+          placeholder="Nouvelle tâche"
+          aria-label="Nom de la nouvelle tâche"
+          name="quickAdd"
+          autocomplete="off"
+          [ngModel]="quickAddName()"
+          (ngModelChange)="quickAddName.set($event)"
+        />
+        <button type="button" class="icon-btn" aria-label="Fermer" (click)="closeComposer()">
+          <lucide-icon [img]="icons.X" [size]="24" aria-hidden="true"></lucide-icon>
+        </button>
+      </form>
+    }
 
-  @if (rows().length === 0) {
-    <p class="empty">Rien pour aujourd'hui. Ajoutez une tâche ou piochez dans le backlog.</p>
-  } @else {
-    <ul class="today-list">
-      @for (row of rows(); track row.itemId) {
-        <li class="today-item" [class.today-item--done]="row.done">
-          <mat-checkbox [checked]="row.done" (change)="toggleDone(row.itemId)"></mat-checkbox>
-          <span class="today-item__name">{{ row.item.name }}</span>
-          @if (row.item.type === 'habit') {
-            <lucide-icon [img]="icons.Repeat" [size]="16" role="img" aria-label="Habitude" class="today-item__habit-icon"></lucide-icon>
+    <section class="tile tile--flush today__list" aria-label="Éléments du jour">
+      @if (rows().length === 0) {
+        <p class="empty-note today__empty">Rien de prévu aujourd'hui.</p>
+      } @else {
+        <ul class="row-list">
+          @for (row of rows(); track row.itemId) {
+            <li class="today-item" [class.today-item--done]="row.done">
+              <label class="check">
+                <input type="checkbox" class="check__input" [checked]="row.done" [attr.aria-label]="row.item.name" (change)="toggleDone(row.itemId)" />
+                <span class="check__box" aria-hidden="true">
+                  <lucide-icon [img]="icons.Check" [size]="18" [strokeWidth]="2.5"></lucide-icon>
+                </span>
+              </label>
+              <span class="today-item__name">{{ row.item.name }}</span>
+              @if (row.item.type === 'habit') {
+                <lucide-icon [img]="icons.Repeat" [size]="16" role="img" aria-label="Habitude" class="today-item__habit-icon"></lucide-icon>
+              }
+              <button type="button" class="icon-btn" (click)="remove(row.itemId)" aria-label="Retirer de aujourd'hui">
+                <lucide-icon [img]="icons.X" [size]="20" aria-hidden="true"></lucide-icon>
+              </button>
+            </li>
           }
-          <button mat-icon-button class="today-item__remove" (click)="remove(row.itemId)" aria-label="Retirer de aujourd'hui">
-            <lucide-icon [img]="icons.X" [size]="24" aria-hidden="true"></lucide-icon>
-          </button>
-        </li>
+        </ul>
       }
-    </ul>
-  }
-</div>
+    </section>
+
+    <button type="button" class="tile tile--action today__action today__action--new" (click)="openComposer()">
+      <lucide-icon [img]="icons.Plus" [size]="24" aria-hidden="true"></lucide-icon>
+      <span>Nouvelle tâche</span>
+    </button>
+    <a class="tile tile--action today__action today__action--pick" routerLink="/today/add">
+      <lucide-icon [img]="icons.ListPlus" [size]="24" aria-hidden="true"></lucide-icon>
+      <span>
+        Depuis le backlog
+        @if (pickableCount() > 0) {
+          <span class="t-meta">· {{ pickableCount() }}</span>
+        }
+      </span>
+    </a>
+  </div>
+</main>

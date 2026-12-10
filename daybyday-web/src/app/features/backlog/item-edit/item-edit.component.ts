@@ -1,9 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { LucideAngularModule, ArrowLeft, Check } from 'lucide-angular';
 import { DayByDayStoreService } from '../../../core/services/day-by-day-store.service';
 import { ItemType } from '../../../core/models/item.model';
@@ -11,7 +8,7 @@ import { DayPickerComponent } from '../../../shared/day-picker/day-picker.compon
 
 @Component({
   selector: 'app-item-edit',
-  imports: [FormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, LucideAngularModule, DayPickerComponent],
+  imports: [FormsModule, RouterLink, LucideAngularModule, DayPickerComponent],
   templateUrl: './item-edit.component.html',
   styleUrl: './item-edit.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

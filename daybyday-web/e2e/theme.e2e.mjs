@@ -61,7 +61,8 @@ try {
     small: [...document.querySelectorAll('.mat-mdc-icon-button')].filter((b) => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length,
   }));
   // Un élément dans le backlog pour auditer aussi ses icônes, puis tous les écrans.
-  await page.getByPlaceholder("Ajouter une tâche à aujourd'hui...").fill('Essai');
+  await page.getByRole('button', { name: 'Nouvelle tâche' }).click();
+  await page.getByLabel('Nom de la nouvelle tâche').fill('Essai');
   await page.keyboard.press('Enter');
   const audit = { material: 0, unnamed: 0, icons: 0, small: 0 };
   for (const route of ['today', 'backlog', 'backlog/new', 'today/add', 'settings']) {

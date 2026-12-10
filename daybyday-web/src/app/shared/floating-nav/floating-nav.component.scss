@@ -1,0 +1,51 @@
+:host {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  display: flex;
+  gap: var(--dbd-space-1);
+  padding: 6px;
+  border-radius: var(--dbd-radius-full);
+  background: var(--dbd-tile);
+  border: 1px solid var(--dbd-border);
+  // Seule ombre de l'app ; en sombre le filet suffit.
+  box-shadow: var(--dbd-nav-shadow);
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dbd-space-2);
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 var(--dbd-space-4);
+    border-radius: var(--dbd-radius-full);
+    color: var(--dbd-ink-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    justify-content: center;
+    transition: background-color 0.15s ease-out, color 0.15s ease-out;
+
+    &--active {
+      background: var(--dbd-primary-soft);
+      color: var(--dbd-on-primary-soft);
+    }
+  }
+
+  &__label {
+    display: none;
+  }
+
+  &__link--active &__label {
+    display: inline;
+  }
+}
