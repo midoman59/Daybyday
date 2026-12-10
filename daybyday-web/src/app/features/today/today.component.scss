@@ -40,6 +40,20 @@
     }
   }
 
+  &__banner {
+    display: flex;
+    align-items: center;
+    gap: var(--dbd-space-3);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__banner-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   &__empty {
     padding: var(--dbd-space-4) 0;
   }
@@ -51,6 +65,7 @@
 
   @media (min-width: 600px) {
     &__hero,
+    &__banner,
     &__composer,
     &__list {
       grid-column: 1 / span 2;
@@ -226,5 +241,53 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+// Confettis : pluie décorative d'indigos, ~3 s, qui ne capte aucun toucher (E02-REQ-14).
+// Retirés du DOM par le composant ; absents en mouvement réduit (INV-5, doublé ici par sécurité).
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+
+  &__piece {
+    position: absolute;
+    top: -16px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: confetti-fall 2.4s ease-in forwards;
+
+    &--0 {
+      background: var(--dbd-primary);
+    }
+
+    &--1 {
+      background: var(--dbd-on-primary-soft);
+    }
+
+    &--2 {
+      background: color-mix(in srgb, var(--dbd-primary) 55%, var(--dbd-background));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0), 105vh, 0) rotate(var(--spin, 360deg));
   }
 }

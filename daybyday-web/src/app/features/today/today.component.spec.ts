@@ -175,4 +175,113 @@ describe('TodayComponent', () => {
       tick(1800);
     }));
   });
+  describe('fin de journée', () => {
+    const boxes = (el: HTMLElement) => Array.from(el.querySelectorAll('input[type="checkbox"]')) as HTMLInputElement[];
+    const banner = (el: HTMLElement) => el.querySelector('.today__banner');
+    const confetti = (el: HTMLElement) => el.querySelectorAll('.confetti__piece').length;
+    const BANNER_TEXT = 'Journée terminée — bravo !';
+
+    it('n\'affiche aucun bandeau sur un Today vide', () => {
+      const el: HTMLElement = create().nativeElement;
+      expect(banner(el)).toBeNull();
+      expect(confetti(el)).toBe(0);
+    });
+
+    it('affiche le bandeau (role=status) et les confettis à la dernière case, sans bandeau avant', fakeAsync(() => {
+      ['a', 'b', 'c'].forEach((n) => store.addNewTaskToToday(n));
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].focus();
+      boxes(el)[0].click();
+      boxes(el)[1].click();
+      fixture.detectChanges();
+      expect(banner(el)).toBeNull();
+      expect(confetti(el)).toBe(0);
+      boxes(el)[2].click();
+      fixture.detectChanges();
+      expect(banner(el)?.getAttribute('role')).toBe('status');
+      expect(banner(el)?.textContent?.trim()).toBe(BANNER_TEXT);
+      expect(el.querySelector('.today__subtitle')?.textContent?.trim()).toBe('Journée terminée.');
+      expect(confetti(el)).toBeGreaterThan(0);
+      expect(el.querySelector('.confetti')?.getAttribute('aria-hidden')).toBe('true');
+      expect(document.activeElement).toBe(boxes(el)[0]);
+      tick(2999);
+      fixture.detectChanges();
+      expect(confetti(el)).toBeGreaterThan(0);
+      tick(1);
+      fixture.detectChanges();
+      expect(confetti(el)).toBe(0);
+      expect(banner(el)).not.toBeNull();
+      tick(1800);
+    }));
+
+    it('retire bandeau et confettis à la décoche, puis relance les confettis à la recoche', fakeAsync(() => {
+      ['a', 'b'].forEach((n) => store.addNewTaskToToday(n));
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].click();
+      boxes(el)[1].click();
+      fixture.detectChanges();
+      expect(confetti(el)).toBeGreaterThan(0);
+      boxes(el)[1].click(); // décoche
+      fixture.detectChanges();
+      expect(banner(el)).toBeNull();
+      expect(el.querySelector('.today__subtitle')).toBeNull();
+      expect(confetti(el)).toBe(0);
+      boxes(el)[1].click(); // recoche
+      fixture.detectChanges();
+      expect(banner(el)).not.toBeNull();
+      expect(confetti(el)).toBeGreaterThan(0);
+      tick(3000);
+      tick(1800);
+    }));
+
+    it('affiche le bandeau sans confetti quand tout est déjà coché à l\'ouverture', () => {
+      store.addNewTaskToToday('a');
+      const id = store.today()[0].itemId;
+      store.toggleDone(id);
+      const el: HTMLElement = create().nativeElement;
+      expect(banner(el)?.textContent?.trim()).toBe(BANNER_TEXT);
+      expect(confetti(el)).toBe(0);
+    });
+
+    it('ne lance pas de confetti quand retirer la dernière case non cochée complète la journée', fakeAsync(() => {
+      ['a', 'b'].forEach((n) => store.addNewTaskToToday(n));
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].click();
+      fixture.detectChanges();
+      (el.querySelector('button[aria-label="Retirer « b » de aujourd\'hui"]') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(banner(el)).not.toBeNull();
+      expect(confetti(el)).toBe(0);
+      tick(1800);
+    }));
+
+    it('retire le bandeau si la dernière case cochée est retirée de Today', fakeAsync(() => {
+      store.addNewTaskToToday('a');
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].click();
+      fixture.detectChanges();
+      expect(banner(el)).not.toBeNull();
+      (el.querySelector('button[aria-label="Retirer « a » de aujourd\'hui"]') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(banner(el)).toBeNull();
+      expect(confetti(el)).toBe(0);
+      tick(3000);
+    }));
+
+    it('ne lance aucun confetti en mouvement réduit mais garde le bandeau', fakeAsync(() => {
+      spyOn(window, 'matchMedia').and.returnValue({ matches: true } as MediaQueryList);
+      store.addNewTaskToToday('a');
+      const fixture = create();
+      const el: HTMLElement = fixture.nativeElement;
+      boxes(el)[0].click();
+      fixture.detectChanges();
+      expect(banner(el)?.textContent?.trim()).toBe(BANNER_TEXT);
+      expect(confetti(el)).toBe(0);
+      tick(3000);
+    }));
+  });
 });

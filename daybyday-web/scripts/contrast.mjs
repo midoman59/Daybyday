@@ -37,6 +37,7 @@ const PAIRS = [
   ['ink-muted/tile (case à cocher)', 'ink-muted', 'tile', 3],
   ['primary/background (jour choisi, focus)', 'primary', 'background', 3],
   ['background/ink (bulle)', 'background', 'ink', 4.5],
+  ['on-primary/primary (bandeau, sous-titre héros)', 'on-primary', 'primary', 4.5],
 ];
 
 let failures = 0;

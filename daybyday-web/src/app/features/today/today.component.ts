@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { LucideAngularModule, Settings, Plus, ListPlus, Repeat, X, Check } from 'lucide-angular';
+import { LucideAngularModule, Settings, Plus, ListPlus, Repeat, X, Check, PartyPopper } from 'lucide-angular';
 import { DayByDayStoreService } from '../../core/services/day-by-day-store.service';
 import { Item } from '../../core/models/item.model';
+import { CELEBRATION_DURATION_MS, CONFETTI } from './celebration';
 import { ENCOURAGEMENT_DURATION_MS, pickEncouragement } from './encouragement';
 
 interface TodayRow {
@@ -23,7 +24,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodayComponent implements OnDestroy {
-  protected readonly icons = { Settings, Plus, ListPlus, Repeat, X, Check };
+  protected readonly icons = { Settings, Plus, ListPlus, Repeat, X, Check, PartyPopper };
   protected readonly ringRadius = RING_RADIUS;
   protected readonly ringCircumference = RING_CIRCUMFERENCE;
   private readonly store = inject(DayByDayStoreService);
@@ -34,6 +35,12 @@ export class TodayComponent implements OnDestroy {
   readonly composerOpen = signal(false);
   /** Phrase de la bulle d'encouragement, `null` quand elle est retirée. */
   readonly bubble = signal<string | null>(null);
+  /** Vrai pendant ~3 s après la coche de la dernière case (E02-REQ-11) ; l'affichage dépend aussi de `allDone`. */
+  private readonly celebrating = signal(false);
+  private celebrationTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly reducedMotion =
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  protected readonly confetti = CONFETTI;
   private lastPhrase: string | null = null;
   private bubbleTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -54,11 +61,25 @@ export class TodayComponent implements OnDestroy {
     return total === 0 ? RING_CIRCUMFERENCE : RING_CIRCUMFERENCE * (1 - this.doneCount() / total);
   });
 
+  /** Bandeau « Journée terminée » : au moins une case et toutes cochées (E02-REQ-10), même après rechargement. */
+  readonly allDone = computed(() => this.total() > 0 && this.doneCount() === this.total());
+  /** Confettis : seulement juste après la coche de la dernière case, jamais avec mouvement réduit (INV-5). */
+  readonly showConfetti = computed(() => this.celebrating() && this.allDone() && !this.reducedMotion);
+
   /** Éléments du backlog encore ajoutables à Today. */
   readonly pickableCount = computed(() => {
     const todayIds = new Set(this.store.today().map((entry) => entry.itemId));
     return this.store.backlog().filter((item) => !todayIds.has(item.id)).length;
   });
+
+  constructor() {
+    // Décocher (ou ajouter une case) retire le bandeau : les confettis s'arrêtent aussi (E02-REQ-13).
+    effect(() => {
+      if (!this.allDone()) {
+        this.stopCelebration();
+      }
+    });
+  }
 
   openComposer(): void {
     this.composerOpen.set(true);
@@ -85,11 +106,27 @@ export class TodayComponent implements OnDestroy {
     this.store.toggleDone(itemId);
     if (!wasDone) {
       this.showEncouragement();
+      if (this.allDone()) {
+        this.startCelebration();
+      }
     }
   }
 
   ngOnDestroy(): void {
     clearTimeout(this.bubbleTimer);
+    clearTimeout(this.celebrationTimer);
+  }
+
+  /** Lance (ou relance) la pluie de confettis ~3 s ; sans effet visible en mouvement réduit. */
+  private startCelebration(): void {
+    clearTimeout(this.celebrationTimer);
+    this.celebrating.set(true);
+    this.celebrationTimer = setTimeout(() => this.celebrating.set(false), CELEBRATION_DURATION_MS);
+  }
+
+  private stopCelebration(): void {
+    clearTimeout(this.celebrationTimer);
+    this.celebrating.set(false);
   }
 
   /** Remplace la bulle courante et relance les 1,8 s (E02-REQ-06). */

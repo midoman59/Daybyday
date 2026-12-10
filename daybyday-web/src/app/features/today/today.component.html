@@ -10,6 +10,9 @@
       <div>
         <div class="t-meta today__date">{{ dateLabel }}</div>
         <h1 id="today-title" class="t-display">Aujourd'hui</h1>
+        @if (allDone()) {
+          <div class="t-meta today__subtitle">Journée terminée.</div>
+        }
       </div>
       <div class="ring" role="img" [attr.aria-label]="doneCount() + ' sur ' + total() + ' faites'">
         <svg viewBox="0 0 72 72" aria-hidden="true">
@@ -26,6 +29,13 @@
         <span class="ring__text" aria-hidden="true">{{ doneCount() }}/{{ total() }}</span>
       </div>
     </section>
+
+    @if (allDone()) {
+      <section class="tile tile--hero today__banner" role="status">
+        <lucide-icon [img]="icons.PartyPopper" [size]="28" aria-hidden="true"></lucide-icon>
+        <span class="today__banner-text">Journée terminée — bravo !</span>
+      </section>
+    }
 
     @if (composerOpen()) {
       <form class="tile today__composer" (ngSubmit)="quickAdd()" (keydown.escape)="closeComposer()">
@@ -86,6 +96,23 @@
       </span>
     </a>
   </div>
+
+  @if (showConfetti()) {
+    <div class="confetti" aria-hidden="true">
+      @for (piece of confetti; track $index) {
+        <span
+          class="confetti__piece confetti__piece--{{ piece.tone }}"
+          [style.left.%]="piece.left"
+          [style.width.px]="piece.size"
+          [style.height.px]="piece.size * 0.6"
+          [style.animation-delay.ms]="piece.delay"
+          [style.animation-duration.ms]="piece.duration"
+          [style.--drift.px]="piece.drift"
+          [style.--spin.deg]="piece.spin"
+        ></span>
+      }
+    </div>
+  }
 
   <div class="encourage" aria-live="polite" aria-atomic="true">
     @if (bubble(); as phrase) {
