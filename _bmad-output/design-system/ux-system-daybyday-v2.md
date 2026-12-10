@@ -73,10 +73,11 @@ Quatre parcours avec Léa : choisir sa journée, vider sa tête, changement de j
 | Fichier | Contenu | État |
 |---|---|---|
 | [`.working/color-themes-1.html`](.working/color-themes-1.html) | Comparaison interactive de 4 directions, clair/sombre, écrans Today / Backlog / Édition | direction Indigo nuit retenue |
+| [`.working/screens-2.html`](.working/screens-2.html) | Maquette interactive des nouveaux écrans : Today avec encouragements et fin de journée, tuile « Et celle-là ? », Suivi semaine/mois, Réglages (rappels, synchronisation), premier lancement ; clair/sombre | à valider avec l'utilisateur |
 
 Les contrats `DESIGN.md` et `EXPERIENCE.md` l'emportent sur toute maquette en cas de conflit.
 
 ## Open questions
 
-- **OQ-1 — Angular Material :** le conserver comme base de composants (restylé par tokens) ou le remplacer par des composants maison au-dessus d'Angular CDK ? Propriétaire : Winston (architecte), avant l'implémentation.
-- **OQ-2 — Périmètre produit :** la réflexion de Mary (analyste) peut ajouter des écrans ou des tuiles (ex. un récap, des rituels) ; ce système doit les absorber sans refonte. Propriétaire : utilisateur + Mary.
+- ~~OQ-1 — Angular Material~~ : conservé, restylé par les tokens (décision de l'utilisateur).
+- ~~OQ-2 — Périmètre produit~~ : absorbé par la V2 (Suivi, Réglages, synchronisation, « Et celle-là ? », rappels) ; voir le brief et l'architecture.

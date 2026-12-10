@@ -30,6 +30,11 @@ colors:
   on-primary-dark: '#0A0C16'
   primary-soft-dark: '#252B55'
   on-primary-soft-dark: '#C7CBFF'
+  # Suivi (cases de jours) — thème clair / sombre
+  track-partial: '#9DA3F0'
+  track-line: '#8A90B4'
+  track-partial-dark: '#4A52A8'
+  track-line-dark: '#6E75A6'
 typography:
   display:
     fontFamily: 'Plus Jakarta Sans'
@@ -85,6 +90,10 @@ components:
     textColor: '{colors.on-primary}'
     rounded: '{rounded.full}'
     height: 52px
+  cell-day:
+    textColor: '{colors.ink}'
+    rounded: '{rounded.sm}'
+    size: 'carré, 1 colonne sur 7'
   chip-day:
     backgroundColor: '{colors.tile}'
     textColor: '{colors.ink}'
@@ -158,28 +167,38 @@ Les icônes et illustrations suivent les rayons de leur conteneur.
 - **Filtres Tâches / Habitudes** — deux tuiles-pastilles ; actif = `primary-soft` + `on-primary-soft`.
 - **Sélecteur de jours** — 7 pastilles rondes 48 px (L M M J V S D) ; sélectionnée = `primary` / `on-primary`, sinon `tile` + filet. Sous 380 px de large : 4 + 3 sur deux lignes (container query).
 - **Bascule Tâche / Habitude** — segmented en pilule, hauteur 44 px, segment actif = `primary-soft`.
-- **Navigation flottante** — pilule `tile` avec ombre unique ; deux destinations (`calendar-days` = Today, `inbox` = Backlog), actif = `primary-soft` + libellé visible.
+- **Navigation flottante** — pilule `tile` avec ombre unique ; trois destinations (`calendar-days` = Today, `inbox` = Backlog, `chart-no-axes-column` = Suivi), actif = `primary-soft` + libellé visible. Les réglages s'ouvrent par l'icône `settings` de l'en-tête.
+- **Tuile « Et celle-là ? »** — `tile` avec filet. Icône `lightbulb` 16 px + libellé `meta` en `ink-muted`, nom de l'idée en `title`, ancienneté en `meta`, puis trois actions sur une ligne : « Aujourd'hui » (pilule primaire), « Garder » et « Jeter » (pilules neutres). Une seule par jour ; disparaît une fois traitée. 2 colonnes.
+- **Cases du Suivi** — carré arrondi `rounded/sm`, 7 par ligne, écart 8 px (6 px sous 380 px). Trois états distingués par la **forme**, jamais par la couleur seule : *complète* = plein `primary` + `check` ; *en partie* = rayures diagonales `track-partial` avec bordure `primary` + « ½ » ; *pas faite* = vide, bordure 2 px `track-line`. Jour à venir : bordure en tirets à 35 % d'opacité ; aujourd'hui : anneau `primary` décalé de 2 px. Légende toujours visible ; chaque case a un libellé accessible (« mardi 8 : en partie »). **Pas de rouge.**
+- **Bascule Semaine / Mois** — segmented en pilule, 44 px, même style que la bascule Tâche / Habitude.
+- **Interrupteur** — piste 52 × 32 px, zone tactile 44 px ; actif = `primary`.
+- **Pastille d'état** — pilule 32 px, filet `border`, icône Lucide 16 px + texte : *Synchronisé* (`cloud-check`), *Hors-ligne · sera synchronisé* (`wifi-off`), *Synchronisation en pause* (`cloud-off`, texte `warn`). Jamais de bannière plein écran.
+- **Bandeau de fin de journée** — tuile `primary` pleine largeur sous la tuile héros : icône `party-popper`, « Journée terminée — bravo ! ».
+- **Bulle d'encouragement** — pilule flottante `ink` sur `background`, au-dessus de la navigation, visible 1,8 s, annoncée en `aria-live="polite"`.
+- **Code de synchronisation** — police monospace 20/700, QR 128 px sur fond blanc (aussi en sombre, pour rester lisible par un scanner), boutons « Copier » et « Générer un nouveau code ».
 
 ## Icons
 
-**Lucide** uniquement (`lucide-angular`), trait **1,75 px**, tailles 16 / 20 / 24 px, `currentColor`. Jeu retenu : `calendar-days`, `inbox`, `plus`, `search`, `check`, `x`, `repeat`, `pencil`, `trash-2`, `arrow-left`, `sun`, `moon`, `monitor`. Jamais d'icône seule sans nom accessible (`aria-label`). Pas de remplissage, pas de mélange avec une autre famille d'icônes.
+**Lucide** uniquement (`lucide-angular`), trait **1,75 px**, tailles 16 / 20 / 24 px, `currentColor`. Jeu retenu : `calendar-days`, `inbox`, `plus`, `search`, `check`, `x`, `repeat`, `pencil`, `trash-2`, `arrow-left`, `sun`, `moon`, `monitor`, `lightbulb`, `chart-no-axes-column`, `bell`, `bell-off`, `key-round`, `copy`, `rotate-ccw`, `cloud-check`, `cloud-off`, `wifi-off`, `party-popper`, `sparkles`, `archive`. Jamais d'icône seule sans nom accessible (`aria-label`). Pas de remplissage, pas de mélange avec une autre famille d'icônes.
 
 ## Motion
 
-Courte et fonctionnelle : 150–200 ms, courbe `ease-out`. Cocher : la case se remplit, le texte se barre, l'anneau avance (200 ms). Ajout/retrait : la rangée apparaît ou se replie en hauteur (180 ms). Changement de thème : fondu des couleurs 200 ms. `prefers-reduced-motion: reduce` supprime tout sauf les changements d'état instantanés.
+Courte et fonctionnelle : 150–200 ms, courbe `ease-out`. **Célébration de fin de journée** : quand la dernière case est cochée, une pluie de confettis aux teintes d'indigo dure ~3 s ; avec `prefers-reduced-motion` elle est remplacée par le seul bandeau « Journée terminée ». Cocher : la case se remplit, le texte se barre, l'anneau avance (200 ms). Ajout/retrait : la rangée apparaît ou se replie en hauteur (180 ms). Changement de thème : fondu des couleurs 200 ms. `prefers-reduced-motion: reduce` supprime tout sauf les changements d'état instantanés.
 
 ## Do's and Don'ts
 
 **À faire**
 - Une fonction par tuile ; une tuile héros par écran.
 - Réserver l'indigo plein à l'action principale et à l'état « fait ».
+- Distinguer les états du Suivi par la forme (plein, rayé, vide), pas seulement par la couleur.
 - Concevoir le sombre en même temps que le clair, avec ses propres valeurs d'accent.
 - Garder l'ordre des éléments de l'utilisateur (du plus ancien au plus récent) ; ne jamais trier en douce.
 - Vérifier AA et les cibles 44 px à chaque nouveau composant.
 
 **À éviter**
 - Ombres décoratives, dégradés, deuxième couleur d'accent.
-- Badges de série (streaks), scores, compteurs de culpabilité, confettis.
+- Rouge ou toute teinte « alerte » dans le Suivi (aucun jour n'est puni).
+- Badges de série (streaks), scores, compteurs de culpabilité ; la célébration n'a lieu qu'une fois, à la fin de la journée.
 - Tuiles de tailles arbitraires sans fonction distincte (le bento n'est pas un collage).
 - Icônes hors Lucide, ou icône seule sans libellé accessible.
 - Réutiliser les valeurs claires en mode sombre.
