@@ -1,0 +1,58 @@
+# Epics de DayByDay V2, dans l'ordre de construction (brouillon à approuver).
+
+[[epic]]
+id = 1
+slug = "epic-nouvelle-charte"
+title = "Nouvelle charte sur les écrans existants"
+description = "Les écrans Today, Backlog et Édition adoptent la charte Indigo nuit : thème qui suit le téléphone, icônes Lucide, tuiles bento et navigation à trois destinations."
+covers = ["E01"]
+
+[[epic]]
+id = 2
+slug = "epic-today-encourageant"
+title = "Today focalisé et encourageant"
+description = "Chaque case cochée affiche un message joyeux, et la dernière case déclenche une célébration de fin de journée."
+covers = ["E02"]
+okrs = ["OKR-1", "OKR-2"]
+after = [{ epic = 1, needs = "les tuiles, la navigation et les tokens de la charte" }]
+
+[[epic]]
+id = 3
+slug = "epic-journal-par-jour"
+title = "Journal par jour et migration V1"
+description = "L'app garde une trace de chaque jour en local, calcule le Backlog sans changement de jour exécuté, et reprend les données V1 sans perte."
+covers = ["E03"]
+
+[[epic]]
+id = 4
+slug = "epic-suivi"
+title = "Écran Suivi"
+description = "L'utilisateur voit en un coup d'œil sa semaine ou son mois en cases d'intensité d'indigo, sur un an d'historique."
+covers = ["E04"]
+after = [{ epic = 3, needs = "le journal par jour" }, { epic = 1, needs = "la navigation à trois destinations" }]
+
+[[epic]]
+id = 5
+slug = "epic-et-celle-la"
+title = "Tuile « Et celle-là ? »"
+description = "Chaque jour, une vieille idée du Backlog est proposée avec trois choix : Aujourd'hui, Garder, Jeter."
+covers = ["E05"]
+after = [{ epic = 3, needs = "les règles du Backlog calculées" }, { epic = 1, needs = "les tuiles de la charte" }]
+
+[[epic]]
+id = 6
+slug = "epic-synchronisation"
+title = "Synchronisation entre mes appareils"
+description = "Une preuve technique valide le serveur gratuit, puis la même liste se synchronise entre Android, iPad et PC par code secret, avec réglages et pastille d'état."
+covers = ["E06"]
+okrs = ["OKR-4", "OKR-5"]
+after = [{ epic = 3, needs = "le journal par jour et ses enregistrements horodatés" }, { epic = 1, needs = "l'écran Réglages dans la charte" }]
+
+[[epic]]
+id = 7
+slug = "epic-rappels"
+title = "Rappels du matin et du soir"
+description = "L'Android reçoit une notification à 9 h et à 17 h 50, heure de Paris, sans doublon."
+covers = ["E07"]
+okrs = ["OKR-2", "OKR-3", "OKR-5"]
+after = [{ epic = 6, needs = "le serveur, l'espace de synchronisation et l'écran Réglages" }]
