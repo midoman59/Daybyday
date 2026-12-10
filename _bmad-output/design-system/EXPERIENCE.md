@@ -84,7 +84,7 @@ Comportement ; l'apparence est dans `DESIGN.md`.
 | État | Surface | Traitement |
 |---|---|---|
 | Today vide | Today | Tuile liste : « Rien de prévu aujourd'hui. » + deux actions (« Nouvelle tâche », « Depuis le backlog »). La tuile héros reste, anneau à 0/0 sans pourcentage. |
-| Tout est fait | Today | Anneau plein, sous-titre « Journée terminée. » Pas de confettis ni de message de félicitations. |
+| Tout est fait | Today | Anneau plein, sous-titre « Journée terminée. » Le bandeau « Journée terminée — bravo ! » et les confettis (~3 s) partent à la coche de la dernière case. |
 | Backlog vide | Backlog | « Votre backlog est vide. Ajoutez ce qui vous passe par la tête. » + bouton « + » en évidence. |
 | Recherche sans résultat | Backlog / Depuis le backlog | « Aucun résultat. » Aucune suggestion. |
 | Rien à ajouter | Depuis le backlog | « Tout est déjà dans Today. » |
@@ -109,7 +109,7 @@ Comportement ; l'apparence est dans `DESIGN.md`.
 - Glisser-pour-retirer : réservé à un éventuel lot ultérieur ; l'action reste toujours disponible via un bouton.
 - Retour haptique léger (`navigator.vibrate(10)`) à l'appui sur une case, si l'appareil le permet et si le mouvement n'est pas réduit.
 - Clavier bureau : `N` = nouvelle tâche, `/` = recherche, `Entrée` valide, `Échap` ferme.
-- Retour haptique et bulle d'encouragement à la coche seulement ; les confettis sont réservés à la fin de journée.
+- Bulle d'encouragement à la coche seulement ; les confettis sont réservés à la fin de journée.
 - **Interdits :** séries (streaks), scores, badges de compteur de retard, rouge dans le Suivi, notifications de relance en dehors des deux rappels, carrousels, tri automatique.
 
 ## Accessibility Floor
