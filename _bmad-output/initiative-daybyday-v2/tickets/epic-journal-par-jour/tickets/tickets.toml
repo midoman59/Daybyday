@@ -1,0 +1,53 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Mes données V1 sont reprises dans le journal"
+description = "À la première ouverture en V2, mes éléments et mon Today V1 sont repris dans le journal par jour sans rien perdre, et Today et Backlog affichent la date du jour à Paris avec toutes les actions de la V1."
+verify = "Avec une copie d'un état V1 réel, l'app V2 affiche les mêmes éléments dans le même ordre, ajouter, cocher, retirer, supprimer et modifier fonctionnent hors-ligne, et la clé daybyday.state est identique à l'octet près."
+covers = ["E03-REQ-01", "E03-REQ-02", "E03-REQ-03", "E03-REQ-04", "E03-REQ-05", "E03-REQ-06", "E03-REQ-07", "E03-REQ-08", "E03-REQ-09", "E03-REQ-10", "E03-REQ-11", "E03-REQ-12", "E03-REQ-13", "E03-REQ-14", "E03-REQ-15", "E03-REQ-16", "E03-REQ-17", "E03-REQ-18", "E03-REQ-19", "E03-REQ-20", "E03-REQ-21", "E03-REQ-22", "E03-REQ-23", "E03-REQ-24", "E03-REQ-25"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/arch-daybyday-v2/arch-daybyday-v2.md", "_bmad-output/design-system/EXPERIENCE.md", "daybyday-web/src/app/core/models/item.model.ts", "daybyday-web/src/app/core/services/day-by-day-store.service.ts"]
+references = [
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-1, AD-2, AD-3, AD-8)",
+  "design — _bmad-output/design-system/EXPERIENCE.md#state-patterns",
+]
+after = []
+hitl = false
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Chaque jour démarre tout seul, sans changement de jour exécuté"
+description = "À chaque nouvelle date, les habitudes du jour apparaissent une seule fois dans Today et le Backlog est calculé depuis le journal : une Task cochée un jour passé disparaît, les habitudes restent."
+verify = "Avec une date simulée, ouvrir l'app deux fois le même jour ne crée aucun doublon, le lendemain la Task cochée la veille a disparu du Backlog, les habitudes sont décochées, et une habitude retirée de Today n'y revient pas."
+covers = ["E03-REQ-26", "E03-REQ-27", "E03-REQ-28", "E03-REQ-29", "E03-REQ-30", "E03-REQ-31", "E03-REQ-32", "E03-REQ-33", "E03-REQ-34", "E03-REQ-35", "E03-REQ-36", "E03-REQ-37"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/arch-daybyday-v2/arch-daybyday-v2.md", "_bmad-output/design-system/EXPERIENCE.md", "daybyday-web/src/app/core/services/day-by-day-store.service.ts", "daybyday-web/src/app/features/today/today.component.ts"]
+references = [
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-2, AD-3)",
+  "design — _bmad-output/design-system/EXPERIENCE.md#state-patterns",
+]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Un an de journal sans régression ni dérive"
+description = "Les entrées et marqueurs de plus d'un an sont purgés sans changer le Backlog, et le journal reste identique à la V1 sur des scénarios de plusieurs jours et sur une copie des données réelles du créateur. Le créateur copie son état V1 réel depuis l'app déployée."
+verify = "Une simulation de 400 jours donne les mêmes Today et Backlog que l'algorithme V1, la purge ne fait pas réapparaître de Task, et la copie réelle de daybyday.state s'ouvre avec tous ses éléments sous 2 Mo."
+covers = ["E03-REQ-38", "E03-REQ-39", "E03-REQ-40", "E03-REQ-41", "E03-REQ-42", "E03-REQ-43"]
+invariants = ["INV-2", "INV-3"]
+context = ["_bmad-output/arch-daybyday-v2/arch-daybyday-v2.md", "daybyday-web/src/app/core/services/day-by-day-store.service.ts"]
+references = [
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-2, AD-3, AD-8, plan de validation test 6)",
+]
+after = [2]
+hitl = true
+risk = "medium"
+refine = true
