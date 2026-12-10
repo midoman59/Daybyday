@@ -44,3 +44,9 @@ export function startOfParisDay(key: string): number {
   }
   return utcMidnight;
 }
+
+/** Date civile suivante (le lendemain), indépendante de tout fuseau. */
+export function nextDateKey(key: string): string {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+}

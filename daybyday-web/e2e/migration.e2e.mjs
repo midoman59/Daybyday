@@ -172,7 +172,8 @@ try {
     await context.close();
   }
 
-  // 4. V1 d'un jour passé : rien n'est perdu, Today de la date du jour vide (créations de jour = story suivante).
+  // 4. V1 d'un jour passé : rien n'est perdu ; depuis la story 3.2, le jour courant démarre tout seul (habitudes du jour,
+  //    Task cochée de la V1 sortie du Backlog comme le ferait le changement de jour V1) sans toucher aux entrées migrées.
   {
     const V1 = v1State('2026-01-05');
     const context = await seeded({}, V1);
@@ -180,7 +181,7 @@ try {
     await page.goto(base);
     await page.waitForSelector('app-today');
     await settle(page);
-    check('jour passé : Today du jour vide (INV-1), Backlog complet, V1 intact', same(await text(page, '.today-item__name'), []) && same(await backlogNames(page), BACKLOG_V1) && await raw(page, 'daybyday.state') === V1);
+    check('jour passé : Today du jour = habitudes du jour (INV-1), Backlog sans la Task cochée en V1, V1 intact', same(await text(page, '.today-item__name'), ['Sport', 'Lire 20 minutes']) && same(await backlogNames(page), BACKLOG_V1.filter((n) => n !== 'Acheter du pain')) && await raw(page, 'daybyday.state') === V1);
     const entries = JSON.parse(await raw(page, 'daybyday.v2')).entries;
     check('jour passé : entrées migrées conservées à leur date', entries.filter((e) => e.date === '2026-01-05' && e.deletedAt === undefined).length === 3);
     await context.close();

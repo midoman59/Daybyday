@@ -8,7 +8,7 @@
   <div class="bento today">
     <section class="tile tile--hero today__hero" aria-labelledby="today-title">
       <div>
-        <div class="t-meta today__date">{{ dateLabel }}</div>
+        <div class="t-meta today__date">{{ dateLabel() }}</div>
         <h1 id="today-title" class="t-display">Aujourd'hui</h1>
         @if (allDone()) {
           <div class="t-meta today__subtitle">Journée terminée.</div>

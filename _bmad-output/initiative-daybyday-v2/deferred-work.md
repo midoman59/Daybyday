@@ -1,0 +1,6 @@
+- source_plan: `_bmad-output/initiative-daybyday-v2/tickets/epic-journal-par-jour/tickets/story-chaque-jour-demarre-tout-seul-sans-changement-de-jour-execut-plan.md`
+  summary: Une entrée datée d'un jour futur (horloge de l'appareil réglée en avance puis corrigée, ou V1 migrée d'un fuseau en avance sur Paris) empêche la création des habitudes jusqu'à ce que la date de Paris la rattrape.
+  evidence: `ensureHabitEntries` ne crée rien tant qu'une entrée existe après la date courante (choix pour ne rien inventer dans le passé des données quand l'horloge recule) ; Today reste utilisable (ajout manuel), rien n'est perdu ; à revoir avec la synchronisation (lot 6) qui pourra rapporter des dates futures d'un autre appareil.
+- source_plan: `_bmad-output/initiative-daybyday-v2/tickets/epic-journal-par-jour/tickets/story-chaque-jour-demarre-tout-seul-sans-changement-de-jour-execut-plan.md`
+  summary: Deux onglets qui écrivent à la même milliseconde : le dernier écrit gagne (pas de verrou possible avec localStorage).
+  evidence: la création des habitudes est déterministe (mêmes octets), donc sans effet ; une coche faite dans la même milliseconde qu'une création ou qu'une autre action de l'autre onglet peut être écrasée (fenêtre de quelques microsecondes entre relecture et écriture).

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LucideAngularModule, Settings, Plus, ListPlus, Repeat, X, Check, PartyPopper } from 'lucide-angular';
@@ -30,7 +30,12 @@ export class TodayComponent implements OnDestroy {
   private readonly store = inject(DayByDayStoreService);
   private readonly composerInput = viewChild<ElementRef<HTMLInputElement>>('composerInput');
 
-  readonly dateLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }).format(new Date());
+  private static readonly dateFormat = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
+  /** Date de Paris affichée ; suit le changement de jour (E03-REQ-33). */
+  readonly dateLabel = computed(() => {
+    const [y, m, d] = this.store.todayKey().split('-').map(Number);
+    return TodayComponent.dateFormat.format(new Date(Date.UTC(y, m - 1, d, 12)));
+  });
   readonly quickAddName = signal('');
   readonly composerOpen = signal(false);
   /** Phrase de la bulle d'encouragement, `null` quand elle est retirée. */
@@ -73,6 +78,19 @@ export class TodayComponent implements OnDestroy {
   });
 
   constructor() {
+    // Nouvelle date : la bulle et les confettis de la veille s'arrêtent, le bandeau suit les lignes (E03-REQ-33).
+    let shownDay = this.store.todayKey();
+    effect(() => {
+      const day = this.store.todayKey();
+      if (day !== shownDay) {
+        shownDay = day;
+        untracked(() => {
+          clearTimeout(this.bubbleTimer);
+          this.bubble.set(null);
+          this.stopCelebration();
+        });
+      }
+    });
     // Décocher (ou ajouter une case) retire le bandeau : les confettis s'arrêtent aussi (E02-REQ-13).
     effect(() => {
       if (!this.allDone()) {

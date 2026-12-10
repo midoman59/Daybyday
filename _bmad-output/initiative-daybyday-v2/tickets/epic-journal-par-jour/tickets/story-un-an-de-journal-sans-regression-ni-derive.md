@@ -58,3 +58,4 @@ Verify : ouvrir l'app V2 avec la copie de l'état V1 réel du créateur ; il ret
 - Assumption : la copie de l'état réel n'est jamais commitée dans le dépôt (noms privés) ; seule une version anonymisée peut servir de fixture.
 - Assumption : la parité avec la V1 est exacte hors fuseau ; la V1 n'a pas de purge, donc la comparaison ne porte que sur moins d'un an.
 - Risque moyen : la question ouverte « localStorage ou IndexedDB » de l'architecture se ferme ici (E03-REQ-43) ; si les 2 Mo sont dépassés, la story remonte une question à Winston plutôt que de changer de stockage seule.
+- 3.2 livrée : le Backlog est dérivé (une Task cochée avant aujourd'hui sort) ; la purge de 3.3 doit donc supprimer la Task avec son entrée cochée (E03-REQ-40), sinon elle réapparaît. Entrées automatiques : deviceId 'auto', addedAt 0, updatedAt = début du jour de Paris. La création des habitudes ne crée rien si le journal contient une entrée d'un jour futur (horloge reculée).
