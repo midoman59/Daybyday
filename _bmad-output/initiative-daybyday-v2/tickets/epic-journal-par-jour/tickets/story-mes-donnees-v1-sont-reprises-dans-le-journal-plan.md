@@ -131,4 +131,4 @@ Relecture adverse du diff par l'auteur (aucun sous-agent disponible) : perte de 
 - `cd daybyday-web && npm run test:contrast` -- expected: succès
 - `cd daybyday-web && NODE_PATH=/opt/node22/lib/node_modules node e2e/{layout,theme,encouragement,celebration,migration}.e2e.mjs` -- expected: 0 ECHEC
 
-**Résultats (2026-12-10) :** build de production OK ; `ng test` 90 sur 90 (dont 41 nouveaux : migration, date de Paris, store) ; `test:contrast` ALL PASS ; e2e layout 207, theme 16, encouragement 60, celebration 83, migration 33 contrôles, 0 échec.
+**Résultats (2026-12-10) :** build de production OK ; `ng test` 90 sur 90 (dont 40 nouveaux : migration, date de Paris, store) ; `test:contrast` ALL PASS ; e2e layout 207, theme 16, encouragement 60, celebration 83, migration 33 contrôles, 0 échec.
