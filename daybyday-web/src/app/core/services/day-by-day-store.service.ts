@@ -1,6 +1,7 @@
 import { DestroyRef, Injectable, NgZone, computed, inject, signal } from '@angular/core';
 import { DayEntry, HabitItem, Item, JournalData, TaskItem, TodayEntry } from '../models/item.model';
 import { DAYBYDAY_CLOCK } from './clock';
+import { isPurgeUnsafe, purgeJournal } from './journal-purge';
 import { DEVICE_KEY, V1_KEY, V2_CORRUPT_KEY, V2_KEY, entryKey, newId, parseJournal } from './journal-storage';
 import { nextDateKey, parisDateKey, startOfParisDay, weekdayOfDateKey } from './paris-date';
 import { migrateV1 } from './v1-migration';
@@ -64,8 +65,9 @@ export class DayByDayStoreService {
     this.deviceId = this.loadDeviceId();
     this.todayKeySignal.set(parisDateKey(this.clock.now()));
     this.load();
-    if (this.ensureHabitEntries()) {
-      this.persist(); // premier lancement du jour : les habitudes du jour (E03-REQ-26)
+    const purged = this.purgeOld();
+    if (this.ensureHabitEntries() || purged) {
+      this.persist(); // premier lancement du jour : habitudes du jour (E03-REQ-26) et purge d'un an (E03-REQ-38 à 40)
     }
     if (typeof window !== 'undefined') {
       const onStorage = (event: StorageEvent) => {
@@ -89,12 +91,34 @@ export class DayByDayStoreService {
   refreshDay(): void {
     this.syncFromStorage();
     const key = parisDateKey(this.clock.now());
+    let purged = false;
     if (key !== this.todayKeySignal()) {
       this.todayKeySignal.set(key);
+      purged = this.purgeOld(); // app restée ouverte : la purge suit aussi le changement de jour
     }
-    if (this.ensureHabitEntries()) {
+    if (this.ensureHabitEntries() || purged) {
       this.persist();
     }
+  }
+
+  /**
+   * Purge d'un an (E03-REQ-38 à 40), en mémoire ; le `persist` suit. Sans effet visible : le Backlog et Today sont
+   * les mêmes avant et après (la Task cochée il y a plus d'un an part avec son entrée). Sautée si le journal est
+   * resté inactif plus d'un mois (garde-fou d'horloge) ; reprend à l'ouverture suivante.
+   */
+  private purgeOld(): boolean {
+    const data: JournalData = { version: 2, items: this.itemsSignal(), entries: this.entriesSignal() };
+    const today = this.todayKeySignal();
+    if (isPurgeUnsafe(data, today)) {
+      return false;
+    }
+    const result = purgeJournal(data, today);
+    if (!result.changed) {
+      return false;
+    }
+    this.itemsSignal.set(result.data.items);
+    this.entriesSignal.set(result.data.entries);
+    return true;
   }
 
   /**
