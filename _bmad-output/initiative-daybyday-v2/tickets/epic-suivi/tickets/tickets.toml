@@ -1,0 +1,40 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Je vois ma semaine d'un coup d'œil dans le Suivi"
+description = "Une troisième destination « Suivi » ouvre un écran séparé qui montre la semaine en cases complète, en partie ou pas faite, calculées depuis le journal, avec légende, libellés accessibles et navigation de semaine en semaine sur un an."
+verify = "Avec un journal de test, Suivi s'ouvre sur la semaine courante, les jours passés affichent plein, rayé ou vide avec « ½ » et coche, les jours à venir sont atténués, la flèche précédente s'arrête à un an, et Today n'affiche rien du Suivi."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04", "E04-REQ-05", "E04-REQ-06", "E04-REQ-07", "E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-11", "E04-REQ-12", "E04-REQ-13", "E04-REQ-14", "E04-REQ-15", "E04-REQ-16", "E04-REQ-17", "E04-REQ-18", "E04-REQ-19", "E04-REQ-20", "E04-REQ-21", "E04-REQ-22", "E04-REQ-23", "E04-REQ-24", "E04-REQ-25", "E04-REQ-26", "E04-REQ-27", "E04-REQ-28", "E04-REQ-29"]
+invariants = ["INV-1", "INV-3", "INV-4", "INV-6"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "_bmad-output/design-system/.working/screens-2.html", "_bmad-output/arch-daybyday-v2/arch-daybyday-v2.md", "daybyday-web/src/app/shared/floating-nav/floating-nav.component.ts", "daybyday-web/src/app/app.routes.ts", "daybyday-web/src/app/core/services/day-by-day-store.service.ts", "daybyday-web/src/styles.scss"]
+references = [
+  "design — _bmad-output/design-system/DESIGN.md (Cases du Suivi, Navigation flottante, Do's and Don'ts)",
+  "design — _bmad-output/design-system/EXPERIENCE.md#information-architecture",
+  "design — _bmad-output/design-system/EXPERIENCE.md#accessibility-floor",
+  "design — _bmad-output/design-system/EXPERIENCE.md (Flow 7, Un regard sur la semaine)",
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-3, journal par jour)",
+]
+after = ["epic-journal-par-jour", "epic-nouvelle-charte"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Je passe au mois et je remonte sur un an"
+description = "Une bascule Semaine / Mois affiche le mois civil dans la même grille, avec les mêmes états, et permet de remonter mois par mois jusqu'à un an en arrière."
+verify = "Sur Suivi, Mois montre le mois courant aligné sous L M M J V S D, la flèche précédente s'arrête au mois contenant la date d'il y a un an, et le changement de date de Paris déplace le marqueur d'aujourd'hui."
+covers = ["E04-REQ-30", "E04-REQ-31", "E04-REQ-32", "E04-REQ-33", "E04-REQ-34", "E04-REQ-35", "E04-REQ-36", "E04-REQ-37", "E04-REQ-38"]
+invariants = ["INV-4", "INV-6"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "_bmad-output/design-system/.working/screens-2.html", "daybyday-web/src/app/core/services/paris-date.ts"]
+references = [
+  "design — _bmad-output/design-system/DESIGN.md (Bascule Semaine / Mois, Cases du Suivi)",
+  "design — _bmad-output/design-system/EXPERIENCE.md#information-architecture",
+  "design — _bmad-output/design-system/EXPERIENCE.md#accessibility-floor",
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-3)",
+]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

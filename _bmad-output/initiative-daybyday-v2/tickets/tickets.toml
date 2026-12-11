@@ -37,7 +37,7 @@ slug = "epic-et-celle-la"
 title = "Tuile « Et celle-là ? »"
 description = "Chaque jour, une vieille idée du Backlog est proposée avec trois choix : Aujourd'hui, Garder, Jeter."
 covers = ["E05"]
-after = [{ epic = 3, needs = "les règles du Backlog calculées" }, { epic = 1, needs = "les tuiles de la charte" }]
+after = [{ epic = 3, needs = "les règles du Backlog calculées" }, { epic = 1, needs = "les tuiles de la charte" }, { epic = 4, needs = "le même service de stockage : construit après le Suivi pour éviter deux modifications simultanées" }]
 
 [[epic]]
 id = 6

@@ -1,0 +1,39 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Une vieille idée du Backlog m'est proposée chaque jour"
+description = "Today affiche chaque jour la tuile « Et celle-là ? » avec une vieille tâche du Backlog, choisie de la même façon sur tous les appareils, et « Aujourd'hui » l'ajoute à Today puis fait disparaître la tuile jusqu'au lendemain."
+verify = "Avec un Backlog de test, deux stores donnent la même idée pour une date même si l'ordre de lecture change, la tuile n'apparaît pas sans candidate, « Aujourd'hui » ajoute l'idée à Today et la tuile reste absente après rechargement."
+covers = ["E05-REQ-01", "E05-REQ-02", "E05-REQ-03", "E05-REQ-04", "E05-REQ-05", "E05-REQ-06", "E05-REQ-07", "E05-REQ-08", "E05-REQ-09", "E05-REQ-10", "E05-REQ-11", "E05-REQ-12", "E05-REQ-13", "E05-REQ-14", "E05-REQ-15", "E05-REQ-16", "E05-REQ-17", "E05-REQ-18", "E05-REQ-19", "E05-REQ-20", "E05-REQ-21"]
+invariants = ["INV-1", "INV-3", "INV-4", "INV-6"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "_bmad-output/design-system/.working/screens-2.html", "_bmad-output/arch-daybyday-v2/arch-daybyday-v2.md", "daybyday-web/src/app/core/models/item.model.ts", "daybyday-web/src/app/core/services/day-by-day-store.service.ts", "daybyday-web/src/app/core/services/journal-storage.ts", "daybyday-web/src/app/features/today/today.component.html"]
+references = [
+  "design — _bmad-output/design-system/DESIGN.md (Tuile « Et celle-là ? »)",
+  "design — _bmad-output/design-system/EXPERIENCE.md#information-architecture",
+  "design — _bmad-output/design-system/EXPERIENCE.md#voice-and-tone",
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-2, AD-3, AD-9)",
+]
+after = ["epic-suivi"]
+hitl = false
+risk = "medium"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Je garde ou je jette l'idée du jour"
+description = "« Garder » repousse l'idée de 30 jours sans toucher à l'ordre du Backlog, « Jeter » la supprime avec un marqueur, et les enregistrements de la tuile sont purgés après un an."
+verify = "Garder retire l'idée des propositions pendant 30 jours puis la rend candidate, Jeter la retire du Backlog en gardant son historique, la tuile disparaît après chacune et l'ordre du Backlog reste identique."
+covers = ["E05-REQ-22", "E05-REQ-23", "E05-REQ-24", "E05-REQ-25", "E05-REQ-26", "E05-REQ-27", "E05-REQ-28", "E05-REQ-29"]
+invariants = ["INV-2", "INV-3", "INV-4"]
+context = ["_bmad-output/design-system/DESIGN.md", "_bmad-output/design-system/EXPERIENCE.md", "daybyday-web/src/app/core/services/day-by-day-store.service.ts", "daybyday-web/src/app/core/services/journal-purge.ts", "daybyday-web/src/app/features/today/today.component.html"]
+references = [
+  "design — _bmad-output/design-system/EXPERIENCE.md#information-architecture",
+  "design — _bmad-output/design-system/EXPERIENCE.md#state-patterns",
+  "architecture — _bmad-output/arch-daybyday-v2/arch-daybyday-v2.md (AD-2, AD-9)",
+]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
