@@ -3,7 +3,7 @@ title: 'Mes données V1 sont reprises dans le journal'
 type: feature
 ticket: 'story-mes-donnees-v1-sont-reprises-dans-le-journal'
 created: '2026-12-10'
-status: built
+status: done
 baseline_revision: '44fa7c9555d4c20cc65e9fea202e0224607898c4'
 route: full
 route_source: auto

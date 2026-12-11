@@ -3,7 +3,7 @@ title: 'Chaque jour démarre tout seul, sans changement de jour exécuté'
 type: feature
 ticket: 'story-chaque-jour-demarre-tout-seul-sans-changement-de-jour-execut'
 created: '2026-12-10'
-status: built
+status: done
 baseline_revision: '4a8e9204dbb62f6b5fddd8bc549dd316884135fe'
 route: full
 route_source: auto
