@@ -59,6 +59,7 @@ const browser = await chromium.launch({ args: ['--no-sandbox'] });
 const screens = [
   { name: 'today', hash: 'today', ready: 'app-today' },
   { name: 'backlog', hash: 'backlog', ready: 'app-backlog' },
+  { name: 'suivi', hash: 'suivi', ready: 'app-suivi' },
   { name: 'edition', hash: 'backlog/new', ready: 'app-item-edit', prepare: async (page) => { await page.getByRole('button', { name: 'Habitude' }).click(); await page.getByLabel('Nom').fill('Sport du matin'); await page.getByRole('button', { name: 'lundi' }).click(); } },
   { name: 'depuis-le-backlog', hash: 'today/add', ready: 'app-today-add' },
   { name: 'reglages', hash: 'settings', ready: 'app-settings' },
@@ -93,6 +94,10 @@ try {
           await page.waitForTimeout(120);
           check(`${tag} : flèche droite -> Clair`, await page.getByRole('radio', { name: 'Clair' }).isChecked() && await page.getByRole('radio', { name: 'Clair' }).evaluate((el) => el === document.activeElement));
           await page.getByRole('radio', { name: 'Auto' }).click();
+        }
+        if (s.name === 'suivi') {
+          const suivi = await page.evaluate(() => ({ cells: document.querySelectorAll('.suivi__cells [role="img"]').length, legend: document.querySelectorAll('.suivi__legend li').length, arrows: [...document.querySelectorAll('.suivi__head .icon-btn')].map((b) => [Math.round(b.getBoundingClientRect().width), Math.round(b.getBoundingClientRect().height)]), nav: document.querySelectorAll('app-floating-nav a').length, current: document.querySelector('app-floating-nav [aria-current="page"]')?.getAttribute('aria-label') }));
+          check(`${tag} : 7 cases, légende de 3 formes, 2 flèches >= 44 px, navigation à 3 destinations sur Suivi`, suivi.cells === 7 && suivi.legend === 3 && suivi.arrows.length === 2 && suivi.arrows.every(([w, h]) => w >= 44 && h >= 44) && suivi.nav === 3 && suivi.current === 'Suivi', JSON.stringify(suivi));
         }
         if (s.name === 'edition') {
           const rows = await page.evaluate(() => { const b = [...document.querySelectorAll('.day-picker__btn')]; return { n: b.length, tops: new Set(b.map((x) => Math.round(x.getBoundingClientRect().top))).size, w: Math.round(b[0].getBoundingClientRect().width), h: Math.round(b[0].getBoundingClientRect().height) }; });
@@ -227,6 +232,9 @@ try {
   await page.getByRole('link', { name: 'Backlog', exact: true }).click();
   await page.waitForSelector('app-backlog');
   check('hors-ligne : navigation vers Backlog', (await page.locator('.backlog-row').count()) === 3);
+  await page.getByRole('link', { name: 'Suivi', exact: true }).click();
+  await page.waitForSelector('app-suivi');
+  check('hors-ligne : navigation vers Suivi (7 cases, aujourd\'hui repéré)', (await page.locator('.suivi__cells [role="img"]').count()) === 7 && (await page.locator('.cell--today').count()) === 1);
   await context.setOffline(false);
   await context.close();
 } finally {

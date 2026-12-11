@@ -10,3 +10,6 @@
 - source_plan: `_bmad-output/initiative-daybyday-v2/tickets/epic-journal-par-jour/tickets/story-un-an-de-journal-sans-regression-ni-derive-plan.md`
   summary: Le lot 6 devra transporter la purge : un appareil qui synchronise un journal complet ne doit pas ressusciter des entrées purgées ailleurs.
   evidence: la purge supprime sans marqueur (E03-REQ-38 à 40) ; une synchronisation « dernier écrit gagne » renverrait les entrées de plus d'un an d'un appareil non purgé, qui seraient repurgées à l'ouverture ; sans effet visible mais coût en stockage et en réseau.
+- source_plan: `_bmad-output/initiative-daybyday-v2/tickets/epic-suivi/tickets/story-je-vois-ma-semaine-d-un-coup-d-il-dans-le-suivi-plan.md`
+  summary: `ng test` complet se déconnecte parfois de Karma (aucun message pendant 30 s) dans l'environnement de build ; envisager `browserNoActivityTimeout` plus long ou alléger les tests de parité V1.
+  evidence: 2 passages complets sur 4 ont fini en DISCONNECTED (à 54, 75 ou 191 tests sur 215) alors que les sous-ensembles (70 + 145) et un passage complet passent ; les tests de parité de la story 3.3 durent ~6 s chacun.

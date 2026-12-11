@@ -38,6 +38,16 @@ const PAIRS = [
   ['primary/background (jour choisi, focus)', 'primary', 'background', 3],
   ['background/ink (bulle)', 'background', 'ink', 4.5],
   ['on-primary/primary (bandeau, sous-titre héros)', 'on-primary', 'primary', 4.5],
+  // Suivi (E04-REQ-28). Déjà couverts plus haut : coche on-primary/primary (case complète), bordure et anneau primary/tile et
+  // primary/background, bordure « pas faite » control-border/tile, initiales et légende ink-muted/tile, « ½ » entre rayures ink/tile.
+  ['ink/track-partial (« ½ » sur les rayures de la case en partie)', 'ink', 'track-partial', 4.5],
+];
+
+// Pour mémoire, sans seuil : les rayures ne portent pas l'état (la bordure `primary` et le « ½ » le font), et track-line seul
+// reste sous 3:1 en clair : la bordure de la case « pas faite » utilise `control-border`.
+const INFO = [
+  ['track-partial/tile (rayures, décoratives)', 'track-partial', 'tile'],
+  ['track-line/background (remplacé par control-border)', 'track-line', 'background'],
 ];
 
 let failures = 0;
@@ -47,7 +57,13 @@ for (const theme of ['light', 'dark']) {
     const value = ratio(palette[fg], palette[bg]);
     const ok = value >= min;
     if (!ok) failures += 1;
-    console.log(`${theme.padEnd(5)} ${label.padEnd(42)} ${value.toFixed(2).padStart(6)} (min ${min}) ${ok ? 'OK' : 'ECHEC'}`);
+    console.log(`${theme.padEnd(5)} ${label.padEnd(60)} ${value.toFixed(2).padStart(6)} (min ${min}) ${ok ? 'OK' : 'ECHEC'}`);
+  }
+}
+for (const theme of ['light', 'dark']) {
+  const palette = readMap(theme);
+  for (const [label, fg, bg] of INFO) {
+    console.log(`${theme.padEnd(5)} ${label.padEnd(60)} ${ratio(palette[fg], palette[bg]).toFixed(2).padStart(6)} (info)`);
   }
 }
 console.log(failures ? `ECHEC : ${failures} couple(s) sous le seuil` : 'ALL PASS');

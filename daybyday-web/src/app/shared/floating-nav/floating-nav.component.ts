@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, CalendarDays, Inbox, LucideIconData } from 'lucide-angular';
+import { LucideAngularModule, CalendarDays, ChartNoAxesColumn, Inbox, LucideIconData } from 'lucide-angular';
 
 export interface NavDestination {
   path: string;
@@ -12,6 +12,7 @@ export interface NavDestination {
 export const NAV_DESTINATIONS: readonly NavDestination[] = [
   { path: '/today', label: 'Today', icon: CalendarDays },
   { path: '/backlog', label: 'Backlog', icon: Inbox },
+  { path: '/suivi', label: 'Suivi', icon: ChartNoAxesColumn },
 ];
 
 @Component({

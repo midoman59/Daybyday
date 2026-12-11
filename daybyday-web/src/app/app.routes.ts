@@ -23,6 +23,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/backlog/item-edit/item-edit.component').then((m) => m.ItemEditComponent),
   },
   {
+    path: 'suivi',
+    loadComponent: () => import('./features/suivi/suivi.component').then((m) => m.SuiviComponent),
+  },
+  {
     path: 'settings',
     loadComponent: () => import('./features/settings/settings.component').then((m) => m.SettingsComponent),
   },

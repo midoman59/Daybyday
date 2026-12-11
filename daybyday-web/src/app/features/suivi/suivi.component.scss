@@ -1,0 +1,132 @@
+.suivi {
+  &__tile {
+    container-type: inline-size;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dbd-space-2);
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  // Les cases ne sont pas interactives : la grille garde la taille de la maquette, sans géant sur grand écran.
+  &__grid {
+    max-width: 480px;
+    margin: var(--dbd-space-3) auto 0;
+  }
+
+  &__initials,
+  &__cells {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--dbd-space-2);
+  }
+
+  &__initials {
+    margin-bottom: var(--dbd-space-2);
+    color: var(--dbd-ink-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__cells {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    > li {
+      min-width: 0;
+    }
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dbd-space-2) var(--dbd-space-4);
+    margin: var(--dbd-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--dbd-ink-muted);
+    font-size: 13px;
+    font-weight: 600;
+
+    > li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--dbd-space-2);
+    }
+  }
+
+  @container (max-width: 380px) {
+    &__initials,
+    &__cells {
+      gap: 6px;
+    }
+  }
+}
+
+// Trois états distingués par la forme, jamais par la couleur seule (DESIGN : Cases du Suivi). Aucun rouge.
+.cell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--dbd-control-border);
+  border-radius: var(--dbd-radius-sm);
+  color: var(--dbd-ink);
+  font-size: 13px;
+  font-weight: 700;
+
+  // Complète : plein, coche.
+  &--complete {
+    background: var(--dbd-primary);
+    border-color: var(--dbd-primary);
+    color: var(--dbd-on-primary);
+  }
+
+  // En partie : rayé, bordure primary, « ½ ».
+  &--partial {
+    background: repeating-linear-gradient(135deg, var(--dbd-track-partial) 0 6px, transparent 6px 12px);
+    border-color: var(--dbd-primary);
+  }
+
+  // À venir : atténué, bordure en tirets, sans état.
+  &--future {
+    opacity: 0.35;
+    border-style: dashed;
+  }
+
+  // Aujourd'hui : anneau décalé de 2 px.
+  &--today {
+    outline: 2px solid var(--dbd-primary);
+    outline-offset: 2px;
+  }
+
+  &--legend {
+    flex: none;
+    width: 24px;
+    border-radius: 7px;
+    font-size: 11px;
+  }
+}
+
+.icon-btn[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+
+  &:active {
+    background: transparent;
+  }
+}

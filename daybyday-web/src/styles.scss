@@ -13,6 +13,9 @@ $light: (
   border: #e3e5f2,
   // Contour des contrôles: dérivé de track-line, assombri pour atteindre 3:1 sur background et tile.
   control-border: #7d84aa,
+  // Suivi : rayures de la case « en partie ». track-line, seul, reste sous 3:1 : la bordure « pas faite » prend control-border.
+  track-partial: #9da3f0,
+  track-line: #8a90b4,
   primary: #4f46e5,
   on-primary: #ffffff,
   primary-soft: #e7e8fd,
@@ -30,6 +33,8 @@ $dark: (
   ink-muted: #9aa1c9,
   border: #222744,
   control-border: #6e75a6,
+  track-partial: #4a52a8,
+  track-line: #6e75a6,
   primary: #8b93ff,
   on-primary: #0a0c16,
   primary-soft: #252b55,
@@ -47,6 +52,8 @@ $dark: (
   --dbd-ink-muted: #{map.get($p, ink-muted)};
   --dbd-border: #{map.get($p, border)};
   --dbd-control-border: #{map.get($p, control-border)};
+  --dbd-track-partial: #{map.get($p, track-partial)};
+  --dbd-track-line: #{map.get($p, track-line)};
   --dbd-primary: #{map.get($p, primary)};
   --dbd-on-primary: #{map.get($p, on-primary)};
   --dbd-primary-soft: #{map.get($p, primary-soft)};

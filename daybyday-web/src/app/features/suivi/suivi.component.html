@@ -1,0 +1,75 @@
+<main class="screen">
+  <header class="screen__header">
+    <h1>Suivi</h1>
+  </header>
+
+  <div class="bento suivi">
+    <section class="tile span-all suivi__tile" aria-label="Semaine">
+      <div class="suivi__head">
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label="Période précédente"
+          [attr.aria-disabled]="canPrevious() ? null : 'true'"
+          (click)="previous()"
+        >
+          <lucide-icon [img]="icons.ChevronLeft" [size]="24" aria-hidden="true"></lucide-icon>
+        </button>
+        <div class="suivi__title" aria-live="polite" aria-atomic="true">{{ title() }}</div>
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label="Période suivante"
+          [attr.aria-disabled]="canNext() ? null : 'true'"
+          (click)="next()"
+        >
+          <lucide-icon [img]="icons.ChevronRight" [size]="24" aria-hidden="true"></lucide-icon>
+        </button>
+      </div>
+
+      <div class="suivi__grid">
+        <div class="suivi__initials" aria-hidden="true">
+          @for (initial of initials; track $index) {
+            <span>{{ initial }}</span>
+          }
+        </div>
+        <ul class="suivi__cells">
+          @for (cell of cells(); track cell.date) {
+            <li>
+              <div
+                class="cell"
+                role="img"
+                [class.cell--complete]="cell.state === 'complete'"
+                [class.cell--partial]="cell.state === 'partial'"
+                [class.cell--future]="cell.state === 'future'"
+                [class.cell--today]="cell.isToday"
+                [attr.aria-label]="cell.label"
+              >
+                @if (cell.state === 'complete') {
+                  <lucide-icon [img]="icons.Check" [size]="16" aria-hidden="true"></lucide-icon>
+                } @else if (cell.state === 'partial') {
+                  <span class="cell__half" aria-hidden="true">½</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+
+        <ul class="suivi__legend" aria-label="Légende">
+          <li>
+            <span class="cell cell--complete cell--legend" aria-hidden="true"><lucide-icon [img]="icons.Check" [size]="12"></lucide-icon></span>
+            Journée complète
+          </li>
+          <li>
+            <span class="cell cell--partial cell--legend" aria-hidden="true"><span class="cell__half">½</span></span>
+            En partie
+          </li>
+          <li>
+            <span class="cell cell--legend" aria-hidden="true"></span>
+            Pas faite
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>

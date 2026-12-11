@@ -1,5 +1,6 @@
 import { DestroyRef, Injectable, NgZone, computed, inject, signal } from '@angular/core';
 import { DayEntry, HabitItem, Item, JournalData, TaskItem, TodayEntry } from '../models/item.model';
+import type { DayCount } from './suivi';
 import { DAYBYDAY_CLOCK } from './clock';
 import { isPurgeUnsafe, purgeJournal } from './journal-purge';
 import { DEVICE_KEY, V1_KEY, V2_CORRUPT_KEY, V2_KEY, entryKey, newId, parseJournal } from './journal-storage';
@@ -59,6 +60,31 @@ export class DayByDayStoreService {
         a.added !== b.added ? (a.added ? 1 : -1) : a.added ? a.addedAt - b.addedAt : (order.get(a.itemId) ?? 0) - (order.get(b.itemId) ?? 0),
       )
       .map((e) => ({ itemId: e.itemId, done: e.done }));
+  });
+
+  /**
+   * Lecture seule pour le Suivi (E04-REQ-06 à 11, 25, 26) : par date, les entrées non supprimées et, parmi elles, les cochées.
+   * Un jour passé compte toutes ses entrées non supprimées, même si leur élément a été supprimé depuis (E04-REQ-10) ;
+   * le jour courant ne compte que celles d'éléments vivants, comme les lignes de Today (E04-REQ-11). Un seul passage sur le
+   * journal, recalculé à chaque changement ; n'écrit rien.
+   */
+  readonly dayCounts = computed<ReadonlyMap<string, DayCount>>(() => {
+    const today = this.todayKeySignal();
+    const alive = new Set(this.liveItems().map((i) => i.id));
+    const counts = new Map<string, DayCount>();
+    for (const e of this.entriesSignal()) {
+      if (e.deletedAt !== undefined || (e.date === today && !alive.has(e.itemId))) {
+        continue;
+      }
+      const count = counts.get(e.date);
+      if (count) {
+        count.total += 1;
+        count.done += e.done ? 1 : 0;
+      } else {
+        counts.set(e.date, { total: 1, done: e.done ? 1 : 0 });
+      }
+    }
+    return counts;
   });
 
   constructor() {
