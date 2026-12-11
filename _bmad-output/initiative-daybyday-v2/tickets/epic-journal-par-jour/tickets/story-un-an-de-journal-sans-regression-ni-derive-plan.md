@@ -3,7 +3,7 @@ title: 'Un an de journal sans régression ni dérive'
 type: feature
 ticket: 'story-un-an-de-journal-sans-regression-ni-derive'
 created: '2026-12-11'
-status: built
+status: done
 baseline_revision: '1a943c7b8aa9d2d3e6ae7777445a165a07f504a9'
 route: full
 route_source: auto

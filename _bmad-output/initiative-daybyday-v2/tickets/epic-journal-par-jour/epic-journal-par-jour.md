@@ -1,6 +1,7 @@
 ---
 tracker_id: ""
 type: epic
+status: done
 title: "Journal par jour et migration V1"
 parent: initiative-daybyday-v2
 covers: [E03]
