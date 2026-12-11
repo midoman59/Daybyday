@@ -8,7 +8,7 @@ import { DAYBYDAY_CLOCK } from '../../core/services/clock';
 import { V2_KEY } from '../../core/services/journal-storage';
 import { DayEntry, Item } from '../../core/models/item.model';
 
-// Story 4.1 : écran Suivi, vue Semaine. Aujourd'hui = vendredi 11 décembre 2026 (Paris), semaine du 7 au 13.
+// Stories 4.1 et 4.2 : écran Suivi, vues Semaine et Mois. Aujourd'hui = vendredi 11 décembre 2026 (Paris), semaine du 7 au 13.
 describe('SuiviComponent', () => {
   const CREATED = '2026-01-05T08:00:00.000Z';
   const DELETED = Date.parse('2026-12-09T10:00:00Z'); // suppression récente : la purge d'un an ne la touche pas
@@ -431,6 +431,268 @@ describe('SuiviComponent', () => {
       click(f, 'Période précédente');
       expect(labels(f)[4]).toBe('vendredi 12 décembre 2025 : complète'); // d = 364
       expect(elapsed).toBeLessThan(5000);
+    });
+  });
+  // Story 4.2 : bascule Semaine / Mois (E04-REQ-30 à 38).
+  describe('bascule et vue Mois (E04-REQ-30 à 38)', () => {
+    const seg = (f: ComponentFixture<unknown>, name: string) =>
+      Array.from(el(f).querySelectorAll<HTMLButtonElement>('.pill-group button')).find((b) => b.textContent!.trim() === name)!;
+    const choose = (f: ComponentFixture<unknown>, name: string) => { seg(f, name).click(); f.detectChanges(); };
+    const month = (f: ComponentFixture<unknown>) => el(f).querySelectorAll('.suivi__cells .cell');
+    const firstColumn = (f: ComponentFixture<unknown>) => el(f).querySelector<HTMLElement>('.suivi__cells li')!.style.gridColumnStart;
+    const reset = (iso: string) => { at(iso); TestBed.inject(DayByDayStoreService).refreshDay(); };
+
+    it('propose Semaine / Mois, Semaine appuyée à l\'ouverture, le segment actif annoncé comme appuyé (E04-REQ-30)', () => {
+      const f = create();
+      expect(Array.from(el(f).querySelectorAll('.pill-group button')).map((b) => b.textContent!.trim())).toEqual(['Semaine', 'Mois']);
+      expect(seg(f, 'Semaine').getAttribute('aria-pressed')).toBe('true');
+      expect(seg(f, 'Mois').getAttribute('aria-pressed')).toBe('false');
+      choose(f, 'Mois');
+      expect(seg(f, 'Semaine').getAttribute('aria-pressed')).toBe('false');
+      expect(seg(f, 'Mois').getAttribute('aria-pressed')).toBe('true');
+      expect(el(f).querySelector('.pill-group')!.getAttribute('aria-label')).toBe('Période');
+    });
+
+    it('Mois : « Décembre 2026 », 31 cases, le 1er sous « M » (mardi), numéro du jour non affiché (E04-REQ-31)', () => {
+      const f = create();
+      choose(f, 'Mois');
+      expect(title(f)).toBe('Décembre 2026');
+      expect(month(f).length).toBe(31);
+      expect(labels(f)[0]).toBe('mardi 1er décembre : pas faite');
+      expect(firstColumn(f)).toBe('2'); // deuxième colonne = M (mardi)
+      expect(Array.from(el(f).querySelectorAll('.suivi__initials span')).map((s) => s.textContent)).toEqual(['L', 'M', 'M', 'J', 'V', 'S', 'D']);
+      expect(Array.from(month(f)).every((c) => !/\d/.test(c.textContent!))).toBeTrue();
+      expect(el(f).querySelectorAll('.cell--today').length).toBe(1);
+      expect(labels(f)[10]).toBe("vendredi 11 décembre, aujourd'hui : pas faite");
+      expect(labels(f)[11]).toBe('samedi 12 décembre : à venir');
+    });
+
+    it('changer de vue ramène à la période courante, dans les deux sens ; la vue n\'est pas mémorisée (E04-REQ-32)', () => {
+      const f = create();
+      click(f, 'Période précédente'); click(f, 'Période précédente');
+      expect(title(f)).toBe('Semaine du 23 au 29 novembre');
+      choose(f, 'Mois');
+      expect(title(f)).toBe('Décembre 2026');
+      click(f, 'Période précédente'); click(f, 'Période précédente');
+      expect(title(f)).toBe('Octobre 2026');
+      choose(f, 'Semaine');
+      expect(title(f)).toBe('Semaine du 7 au 13 décembre');
+      choose(f, 'Mois');
+      expect(title(f)).toBe('Décembre 2026'); // le mois parcouru avant n'est pas retenu
+      choose(f, 'Mois'); // le segment déjà actif ne change rien
+      expect(title(f)).toBe('Décembre 2026');
+      // réouverture : toujours la semaine
+      f.destroy();
+      expect(title(create())).toBe('Semaine du 7 au 13 décembre');
+      expect(localStorage.getItem('daybyday.view')).toBeNull();
+    });
+
+    it('mois voisin : précédent et suivant, titre mis à jour, passage d\'une année à l\'autre (E04-REQ-33)', () => {
+      const f = create();
+      choose(f, 'Mois');
+      click(f, 'Période précédente');
+      expect(title(f)).toBe('Novembre 2026');
+      expect(month(f).length).toBe(30);
+      expect(firstColumn(f)).toBe('7'); // 1er novembre 2026 = dimanche
+      click(f, 'Période précédente'); click(f, 'Période précédente'); click(f, 'Période précédente');
+      click(f, 'Période précédente'); click(f, 'Période précédente'); click(f, 'Période précédente');
+      click(f, 'Période précédente'); click(f, 'Période précédente'); click(f, 'Période précédente');
+      click(f, 'Période précédente');
+      expect(title(f)).toBe('Janvier 2026');
+      click(f, 'Période précédente');
+      expect(title(f)).toBe('Décembre 2025');
+      click(f, 'Période suivante');
+      expect(title(f)).toBe('Janvier 2026');
+    });
+
+    it('mois à 28, 29, 30 et 31 jours : bon nombre de cases, bon alignement (E04-REQ-31)', () => {
+      at('2028-03-15T12:00:00Z');
+      const f = create();
+      choose(f, 'Mois');
+      click(f, 'Période précédente');
+      expect(title(f)).toBe('Février 2028');
+      expect(month(f).length).toBe(29);
+      expect(firstColumn(f)).toBe('2'); // mardi 1er février 2028
+      expect(labels(f)[28]).toBe('mardi 29 février : pas faite');
+    });
+
+    it('février à 28 jours un dimanche : quatre lignes pleines, première case en colonne 7', () => {
+      at('2026-02-20T12:00:00Z');
+      const f = create();
+      choose(f, 'Mois');
+      expect(title(f)).toBe('Février 2026');
+      expect(month(f).length).toBe(28);
+      expect(firstColumn(f)).toBe('7');
+    });
+
+    it('premier jour de la semaine : lundi en colonne 1, sans décalage', () => {
+      at('2026-06-10T12:00:00Z'); // juin 2026 commence un lundi
+      const f = create();
+      choose(f, 'Mois');
+      expect(title(f)).toBe('Juin 2026');
+      expect(firstColumn(f)).toBe('1');
+      expect(month(f).length).toBe(30);
+    });
+
+    it('un mois de 31 jours commençant un dimanche occupe six lignes sans déborder (E04-REQ-31)', () => {
+      at('2026-03-10T12:00:00Z'); // mars 2026 commence un dimanche : 6 + 31 = 37 cases de grille
+      const f = create();
+      choose(f, 'Mois');
+      expect(month(f).length).toBe(31);
+      expect(firstColumn(f)).toBe('7');
+    });
+
+    it('un an en arrière : le mois contenant J-365 est le dernier, flèche précédente désactivée (E04-REQ-34)', () => {
+      const f = create();
+      choose(f, 'Mois');
+      for (let i = 0; i < 12; i++) {
+        expect(arrow(f, 'Période précédente').getAttribute('aria-disabled')).withContext(`mois ${i}`).toBeNull();
+        click(f, 'Période précédente');
+      }
+      expect(title(f)).toBe('Décembre 2025'); // J-365 = jeudi 11 décembre 2025
+      expect(arrow(f, 'Période précédente').getAttribute('aria-disabled')).toBe('true');
+      expect(arrow(f, 'Période suivante').getAttribute('aria-disabled')).toBeNull();
+      arrow(f, 'Période précédente').click();
+      f.detectChanges();
+      expect(title(f)).toBe('Décembre 2025');
+      expect(labels(f)[0]).toBe('lundi 1er décembre 2025 : pas faite'); // plus vieux qu'un an : purgé
+    });
+
+    it('borne J-365 sur un premier du mois et un dernier du mois', () => {
+      at('2026-12-31T12:00:00Z'); // J-365 = 31 décembre 2025
+      let f = create();
+      choose(f, 'Mois');
+      for (let i = 0; i < 12; i++) { click(f, 'Période précédente'); }
+      expect(title(f)).toBe('Décembre 2025');
+      expect(arrow(f, 'Période précédente').getAttribute('aria-disabled')).toBe('true');
+      f.destroy();
+      at('2026-12-01T12:00:00Z'); // J-365 = 1er décembre 2025
+      f = create();
+      choose(f, 'Mois');
+      for (let i = 0; i < 12; i++) { click(f, 'Période précédente'); }
+      expect(title(f)).toBe('Décembre 2025');
+      expect(arrow(f, 'Période précédente').getAttribute('aria-disabled')).toBe('true');
+      expect(labels(f)[0]).toBe('lundi 1er décembre 2025 : pas faite');
+    });
+
+    it('pas de futur : mois courant, flèche suivante visible, désactivée, inerte (E04-REQ-35)', () => {
+      const f = create();
+      choose(f, 'Mois');
+      const next = arrow(f, 'Période suivante');
+      expect(next.getAttribute('aria-disabled')).toBe('true');
+      expect(next.disabled).toBeFalse();
+      next.click();
+      f.detectChanges();
+      expect(title(f)).toBe('Décembre 2026');
+      click(f, 'Période précédente');
+      expect(arrow(f, 'Période suivante').getAttribute('aria-disabled')).toBeNull();
+    });
+
+    it('mêmes états, formes, libellés et légende qu\'en Semaine (E04-REQ-36)', () => {
+      seedWeek();
+      const f = create();
+      const weekLabels = labels(f);
+      const weekShapes = Array.from(el(f).querySelectorAll('.suivi__cells .cell')).map((c) => c.className + c.textContent!.trim());
+      choose(f, 'Mois');
+      const all = labels(f);
+      expect(all.slice(6, 13)).toEqual(weekLabels); // du 7 au 13 décembre
+      expect(all[6]).toBe('lundi 7 décembre : complète');
+      expect(all[7]).toBe('mardi 8 décembre : en partie');
+      expect(all[8]).toBe('mercredi 9 décembre : pas faite');
+      const shapes = Array.from(el(f).querySelectorAll('.suivi__cells .cell')).map((c) => c.className + c.textContent!.trim());
+      expect(shapes.slice(6, 13)).toEqual(weekShapes);
+      expect(el(f).querySelectorAll('.suivi__legend li').length).toBe(3);
+      expect(el(f).textContent).toContain('Journée complète');
+      expect(el(f).textContent).toContain('En partie');
+      expect(el(f).textContent).toContain('Pas faite');
+    });
+
+    it('Mois vide : cases « pas faite » ou « à venir », légende, aucune phrase, aucun chiffre ni statistique', () => {
+      const f = create();
+      choose(f, 'Mois');
+      expect(el(f).querySelectorAll('.suivi__cells .cell--complete, .suivi__cells .cell--partial').length).toBe(0);
+      const text = el(f).textContent!.toLowerCase();
+      expect(text).not.toMatch(/%|série|score|moyenne|streak/);
+    });
+
+    it('Mois : cocher aujourd\'hui sur Today met la case à jour en direct', () => {
+      seedWeek();
+      const store = TestBed.inject(DayByDayStoreService);
+      const f = create();
+      choose(f, 'Mois');
+      expect(labels(f)[10]).toBe("vendredi 11 décembre, aujourd'hui : en partie");
+      store.toggleDone('b');
+      f.detectChanges();
+      expect(labels(f)[10]).toBe("vendredi 11 décembre, aujourd'hui : complète");
+    });
+
+    it('changement de jour en vue Mois : le repère avance, un dernier jour de mois bascule sur le mois suivant (E04-REQ-37)', () => {
+      const f = create();
+      choose(f, 'Mois');
+      reset('2026-12-12T12:00:00Z');
+      f.detectChanges();
+      expect(labels(f)[10]).toBe('vendredi 11 décembre : pas faite');
+      expect(labels(f)[11]).toBe("samedi 12 décembre, aujourd'hui : pas faite");
+      expect(labels(f)[12]).toBe('dimanche 13 décembre : à venir');
+      expect(el(f).querySelectorAll('.cell--today').length).toBe(1);
+      reset('2026-12-31T12:00:00Z');
+      f.detectChanges();
+      expect(title(f)).toBe('Décembre 2026');
+      expect(labels(f)[30]).toBe("jeudi 31 décembre, aujourd'hui : pas faite");
+      expect(el(f).querySelectorAll('.cell--future').length).toBe(0);
+      reset('2026-12-31T23:00:00Z'); // minuit de Paris : 1er janvier 2027
+      f.detectChanges();
+      expect(title(f)).toBe('Janvier 2027'); // la période courante suit la date
+      expect(labels(f)[0]).toBe("vendredi 1er janvier, aujourd'hui : pas faite");
+      expect(month(f).length).toBe(31);
+    });
+
+    it('un mois passé reste affiché quand le jour change ; la borne d\'un an avance et ramène la vue (E04-REQ-37, 34)', () => {
+      const f = create();
+      choose(f, 'Mois');
+      for (let i = 0; i < 12; i++) { click(f, 'Période précédente'); }
+      expect(title(f)).toBe('Décembre 2025');
+      reset('2026-12-12T12:00:00Z'); // J-365 = 12 décembre 2025, même mois
+      f.detectChanges();
+      expect(title(f)).toBe('Décembre 2025');
+      reset('2027-01-02T12:00:00Z'); // J-365 = 2 janvier 2026 : décembre 2025 sort de l'historique
+      f.detectChanges();
+      expect(title(f)).toBe('Janvier 2026');
+      expect(arrow(f, 'Période précédente').getAttribute('aria-disabled')).toBe('true');
+    });
+
+    it('le jour de Paris, pas celui de l\'appareil : 23 h 30 UTC le 30 novembre = 1er décembre à Paris (E04-REQ-31)', () => {
+      at('2026-11-30T23:30:00Z');
+      const f = create();
+      choose(f, 'Mois');
+      expect(title(f)).toBe('Décembre 2026');
+      expect(labels(f)[0]).toBe("mardi 1er décembre, aujourd'hui : pas faite");
+    });
+
+    it('lecture seule : basculer et parcourir les mois n\'écrit rien (E04-REQ-26)', () => {
+      seedWeek();
+      const before = localStorage.getItem(V2_KEY);
+      const f = create();
+      choose(f, 'Mois'); click(f, 'Période précédente'); click(f, 'Période suivante'); choose(f, 'Semaine');
+      expect(localStorage.getItem(V2_KEY)).toBe(before);
+    });
+
+    it('perf : parcourir les 13 mois d\'un an de journal dense reste rapide', () => {
+      const items: Item[] = Array.from({ length: 40 }, (_, i) => task(`i${i}`));
+      const entries: DayEntry[] = [];
+      for (let d = 0; d < 365; d++) {
+        const date = new Date(Date.UTC(2026, 11, 11 - d)).toISOString().slice(0, 10);
+        for (let k = 0; k < 20; k++) { entries.push(entry(date, `i${(d + k) % 40}`, k < (d % 3) * 10)); }
+      }
+      seed(items, entries);
+      const started = performance.now();
+      const f = create();
+      choose(f, 'Mois');
+      for (let i = 0; i < 12; i++) { click(f, 'Période précédente'); }
+      expect(title(f)).toBe('Décembre 2025');
+      // d = jours avant le 11/12/2026 : 345 (31/12/2025) % 3 = 0 pas faite ; 346 % 3 = 1 en partie ; 347 % 3 = 2 complète
+      expect(labels(f).slice(28)).toEqual(['lundi 29 décembre 2025 : complète', 'mardi 30 décembre 2025 : en partie', 'mercredi 31 décembre 2025 : pas faite']);
+      expect(performance.now() - started).toBeLessThan(5000);
     });
   });
 });

@@ -1,4 +1,4 @@
-import { DayCount, HISTORY_DAYS, cellLabel, clampWeekStart, dayState, oldestWeekStart, weekCells, weekStartOf, weekTitle, weeksBack } from './suivi';
+import { DayCount, HISTORY_DAYS, clampMonthStart, daysInMonth, monthCells, monthOffset, monthStartOf, monthTitle, oldestMonthStart, shiftMonth, cellLabel, clampWeekStart, dayState, oldestWeekStart, weekCells, weekStartOf, weekTitle, weeksBack } from './suivi';
 import { daysBetweenKeys, parisDateKey, shiftDateKey, weekdayOfDateKey } from './paris-date';
 
 // Story 4.1 : calculs purs du Suivi (E04-REQ-04, 06 à 09, 12, 13, 15, 21, 22).
@@ -140,6 +140,74 @@ describe('Suivi : calculs', () => {
       expect(key('2026-10-24T22:00:00Z')).toBe('2026-10-25');
       expect(key('2026-10-25T22:59:59Z')).toBe('2026-10-25'); // CET : minuit à 23:00 UTC
       expect(key('2026-10-25T23:00:00Z')).toBe('2026-10-26');
+    });
+  });
+  // Story 4.2 : vue Mois (E04-REQ-31, 33 à 37).
+  describe('vue Mois', () => {
+    it('longueur du mois : 28, 29, 30 et 31 jours (années bissextiles comprises)', () => {
+      expect(daysInMonth('2026-02-01')).toBe(28);
+      expect(daysInMonth('2028-02-01')).toBe(29);
+      expect(daysInMonth('2100-02-01')).toBe(28); // siècle non bissextile
+      expect(daysInMonth('2000-02-01')).toBe(29);
+      expect(daysInMonth('2026-04-01')).toBe(30);
+      expect(daysInMonth('2026-12-01')).toBe(31);
+      expect(daysInMonth('2026-01-01')).toBe(31);
+    });
+
+    it('le premier jour se place sous son jour de la semaine, lundi en tête', () => {
+      expect(monthOffset('2026-12-01')).toBe(1); // mardi
+      expect(monthOffset('2026-06-01')).toBe(0); // lundi
+      expect(monthOffset('2026-11-01')).toBe(6); // dimanche : six lignes pour 30 jours
+      expect(monthOffset('2026-02-01')).toBe(6); // dimanche
+    });
+
+    it('mois voisin : janvier/décembre, une seule année à la fois', () => {
+      expect(shiftMonth('2026-12-01', 1)).toBe('2027-01-01');
+      expect(shiftMonth('2026-01-01', -1)).toBe('2025-12-01');
+      expect(shiftMonth('2026-03-01', -1)).toBe('2026-02-01');
+      expect(shiftMonth('2026-12-01', -12)).toBe('2025-12-01');
+    });
+
+    it('début de mois, titre et nombre de cases', () => {
+      expect(monthStartOf('2026-12-31')).toBe('2026-12-01');
+      expect(monthTitle('2026-12-01')).toBe('Décembre 2026');
+      expect(monthTitle('2026-02-01')).toBe('Février 2026');
+      expect(monthTitle('2025-08-01')).toBe('Août 2025');
+      expect(monthCells('2026-02-01', '2026-12-11', new Map()).length).toBe(28);
+      expect(monthCells('2028-02-01', '2028-02-29', new Map()).length).toBe(29);
+      expect(monthCells('2026-04-01', '2026-12-11', new Map()).length).toBe(30);
+      expect(monthCells('2026-12-01', '2026-12-11', new Map()).length).toBe(31);
+    });
+
+    it('bornes : le mois contenant J-365, jamais après le mois courant', () => {
+      expect(oldestMonthStart('2026-12-11')).toBe('2025-12-01');
+      expect(oldestMonthStart('2026-12-31')).toBe('2025-12-01'); // J-365 = 31/12/2025
+      expect(oldestMonthStart('2026-01-01')).toBe('2025-01-01');
+      expect(oldestMonthStart('2028-03-01')).toBe('2027-03-01'); // 2028 bissextile : J-365 = 2 mars 2027
+      expect(oldestMonthStart('2028-12-31')).toBe('2028-01-01'); // J-365 = 1er janvier 2028 (bissextile)
+      expect(clampMonthStart('2024-01-01', '2026-12-11')).toBe('2025-12-01');
+      expect(clampMonthStart('2027-05-01', '2026-12-11')).toBe('2026-12-01');
+      expect(clampMonthStart('2026-06-01', '2026-12-11')).toBe('2026-06-01');
+    });
+
+    it('mêmes états et libellés que la semaine, jours après aujourd\'hui « à venir »', () => {
+      const counts = new Map<string, DayCount>([['2026-12-08', { total: 3, done: 1 }], ['2026-12-07', { total: 2, done: 2 }]]);
+      const month = monthCells('2026-12-01', '2026-12-11', counts);
+      const week = weekCells('2026-12-07', '2026-12-11', counts);
+      for (const w of week) {
+        expect(month.find((c) => c.date === w.date)).toEqual(w);
+      }
+      expect(month[6].label).toBe('lundi 7 décembre : complète');
+      expect(month[7].label).toBe('mardi 8 décembre : en partie');
+      expect(month[10].label).toBe("vendredi 11 décembre, aujourd'hui : pas faite");
+      expect(month[11].state).toBe('future');
+      expect(month[30].label).toBe('jeudi 31 décembre : à venir');
+      expect(month.filter((c) => c.isToday).length).toBe(1);
+    });
+
+    it('mois d\'un autre exercice : l\'année apparaît dans les libellés', () => {
+      const cells = monthCells('2025-12-01', '2026-12-11', new Map());
+      expect(cells[0].label).toBe('lundi 1er décembre 2025 : pas faite');
     });
   });
 });

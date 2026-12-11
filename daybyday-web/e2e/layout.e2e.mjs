@@ -98,6 +98,15 @@ try {
         if (s.name === 'suivi') {
           const suivi = await page.evaluate(() => ({ cells: document.querySelectorAll('.suivi__cells [role="img"]').length, legend: document.querySelectorAll('.suivi__legend li').length, arrows: [...document.querySelectorAll('.suivi__head .icon-btn')].map((b) => [Math.round(b.getBoundingClientRect().width), Math.round(b.getBoundingClientRect().height)]), nav: document.querySelectorAll('app-floating-nav a').length, current: document.querySelector('app-floating-nav [aria-current="page"]')?.getAttribute('aria-label') }));
           check(`${tag} : 7 cases, légende de 3 formes, 2 flèches >= 44 px, navigation à 3 destinations sur Suivi`, suivi.cells === 7 && suivi.legend === 3 && suivi.arrows.length === 2 && suivi.arrows.every(([w, h]) => w >= 44 && h >= 44) && suivi.nav === 3 && suivi.current === 'Suivi', JSON.stringify(suivi));
+          // Story 4.2 : bascule Semaine / Mois et vue Mois.
+          const seg = await page.evaluate(() => [...document.querySelectorAll('.pill-group button')].map((b) => { const r = b.getBoundingClientRect(); return { t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), p: b.getAttribute('aria-pressed') }; }));
+          check(`${tag} : bascule Semaine / Mois, segments >= 44 x 44 px, Semaine appuyée`, seg.length === 2 && seg[0].t === 'Semaine' && seg[1].t === 'Mois' && seg.every((b) => b.w >= 44 && b.h >= 44) && seg[0].p === 'true' && seg[1].p === 'false', JSON.stringify(seg));
+          await page.getByRole('button', { name: 'Mois', exact: true }).click();
+          await page.waitForTimeout(150);
+          const mois = await page.evaluate(() => ({ cells: document.querySelectorAll('.suivi__cells [role="img"]').length, legend: document.querySelectorAll('.suivi__legend li').length, pressed: document.querySelector('.pill-group button[aria-pressed="true"]')?.textContent.trim(), arrows: [...document.querySelectorAll('.suivi__head .icon-btn')].map((b) => [Math.round(b.getBoundingClientRect().width), Math.round(b.getBoundingClientRect().height)]), cellW: Math.round(document.querySelector('.suivi__cells .cell').getBoundingClientRect().width) }));
+          const mm = await measure(page);
+          check(`${tag} : vue Mois : 28 à 31 cases, légende, Mois appuyé, flèches >= 44 px, cases >= 20 px`, mois.cells >= 28 && mois.cells <= 31 && mois.legend === 3 && mois.pressed === 'Mois' && mois.arrows.every(([w, h]) => w >= 44 && h >= 44) && mois.cellW >= 20, JSON.stringify(mois));
+          check(`${tag} : vue Mois : 0 cible < 44 px, 0 débordement horizontal, au-dessus de la navigation`, mm.small.length === 0 && !mm.overflow && mm.gapToNav >= 0, `${mm.small.join('; ')} / ${mm.scrollWidth} / ${mm.gapToNav}`);
         }
         if (s.name === 'edition') {
           const rows = await page.evaluate(() => { const b = [...document.querySelectorAll('.day-picker__btn')]; return { n: b.length, tops: new Set(b.map((x) => Math.round(x.getBoundingClientRect().top))).size, w: Math.round(b[0].getBoundingClientRect().width), h: Math.round(b[0].getBoundingClientRect().height) }; });
@@ -235,6 +244,13 @@ try {
   await page.getByRole('link', { name: 'Suivi', exact: true }).click();
   await page.waitForSelector('app-suivi');
   check('hors-ligne : navigation vers Suivi (7 cases, aujourd\'hui repéré)', (await page.locator('.suivi__cells [role="img"]').count()) === 7 && (await page.locator('.cell--today').count()) === 1);
+  await page.getByRole('button', { name: 'Mois', exact: true }).click();
+  await page.waitForTimeout(150);
+  const monthCount = await page.locator('.suivi__cells [role="img"]').count();
+  check('hors-ligne : vue Mois (28 à 31 cases, aujourd\'hui repéré)', monthCount >= 28 && monthCount <= 31 && (await page.locator('.cell--today').count()) === 1, String(monthCount));
+  await page.getByRole('button', { name: 'Période précédente' }).click();
+  await page.waitForTimeout(100);
+  check('hors-ligne : mois précédent', (await page.locator('.suivi__title').innerText()).length > 0 && (await page.locator('.cell--today').count()) === 0);
   await context.setOffline(false);
   await context.close();
 } finally {

@@ -103,3 +103,56 @@ export function weekCells(start: string, today: string, counts: ReadonlyMap<stri
 export function weeksBack(start: string, today: string): number {
   return daysBetweenKeys(start, weekStartOf(today)) / 7;
 }
+
+// --- Vue Mois (story 4.2, E04-REQ-31 à 37) : mois civil de Paris, ancré sur le premier jour (YYYY-MM-01). ---
+
+/** Premier jour du mois contenant `key`. */
+export function monthStartOf(key: string): string {
+  return `${key.slice(0, 7)}-01`;
+}
+
+/** Premier jour du mois suivant (`delta` = 1) ou précédent (`delta` = -1) celui de `start`. */
+export function shiftMonth(start: string, delta: number): string {
+  const [y, m] = parts(start);
+  const index = y * 12 + (m - 1) + delta;
+  const year = Math.floor(index / 12);
+  return `${String(year).padStart(4, '0')}-${String((index % 12) + 1).padStart(2, '0')}-01`;
+}
+
+/** Premier mois affichable : celui contenant la date du jour moins 365 jours (E04-REQ-34). */
+export function oldestMonthStart(today: string): string {
+  return monthStartOf(shiftDateKey(today, -HISTORY_DAYS));
+}
+
+/** Ramène un début de mois dans les bornes : pas avant le mois de J−365, pas après le mois courant (E04-REQ-34, 35). */
+export function clampMonthStart(start: string, today: string): string {
+  const newest = monthStartOf(today);
+  const oldest = oldestMonthStart(today);
+  return start > newest ? newest : start < oldest ? oldest : start;
+}
+
+/** « Décembre 2026 » : l'année est toujours donnée (maquette). */
+export function monthTitle(start: string): string {
+  const [y, m] = parts(start);
+  const name = MONTHS[m - 1];
+  return `${name[0].toUpperCase()}${name.slice(1)} ${y}`;
+}
+
+/** Nombre de jours du mois de `start` (28, 29, 30 ou 31). */
+export function daysInMonth(start: string): number {
+  return daysBetweenKeys(start, shiftMonth(start, 1));
+}
+
+/** Colonne (0 = lundi) du premier jour du mois : décalage de la grille de sept colonnes lundi→dimanche (E04-REQ-31). */
+export function monthOffset(start: string): number {
+  return (weekdayOfDateKey(start) + 6) % 7;
+}
+
+/** Une case par jour du mois, mêmes états et libellés que la semaine (E04-REQ-36). */
+export function monthCells(start: string, today: string, counts: ReadonlyMap<string, DayCount>): SuiviCell[] {
+  return Array.from({ length: daysInMonth(start) }, (_, i) => {
+    const date = shiftDateKey(start, i);
+    const state: CellState = date > today ? 'future' : dayState(counts.get(date));
+    return { date, state, isToday: date === today, label: cellLabel(date, today, state) };
+  });
+}

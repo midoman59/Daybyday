@@ -4,7 +4,12 @@
   </header>
 
   <div class="bento suivi">
-    <section class="tile span-all suivi__tile" aria-label="Semaine">
+    <div class="pill-group span-all" role="group" aria-label="Période">
+      <button type="button" [attr.aria-pressed]="!isMonth()" (click)="setView('week')">Semaine</button>
+      <button type="button" [attr.aria-pressed]="isMonth()" (click)="setView('month')">Mois</button>
+    </div>
+
+    <section class="tile span-all suivi__tile" [attr.aria-label]="isMonth() ? 'Mois' : 'Semaine'">
       <div class="suivi__head">
         <button
           type="button"
@@ -34,8 +39,8 @@
           }
         </div>
         <ul class="suivi__cells">
-          @for (cell of cells(); track cell.date) {
-            <li>
+          @for (cell of cells(); track cell.date; let first = $first) {
+            <li [style.grid-column-start]="first ? firstColumn() : null">
               <div
                 class="cell"
                 role="img"
