@@ -63,8 +63,8 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] `core/services/suivi.ts` + `suivi.spec.ts` -- calcul du mois, bornes, titres (7 tests)
-- [x] `features/suivi/*` + spec -- bascule, vue Mois, bornes, changement de jour (20 tests)
+- [x] `core/services/suivi.ts` + `suivi.spec.ts` -- calcul du mois, bornes, titres
+- [x] `features/suivi/*` + spec -- bascule, vue Mois, bornes, changement de jour (24 tests au total avec le calcul : 52 → 76 sur Suivi)
 - [x] `e2e/suivi.e2e.mjs` (77 → 134 contrôles), `e2e/layout.e2e.mjs` (Suivi Mois à 360/390/1200 clair/sombre, hors-ligne)
 
 **Acceptance Criteria:** E04-REQ-30 à 38 comme dans la matrice et la table `Verification` de la story.
