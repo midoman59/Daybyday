@@ -4,3 +4,9 @@
 - source_plan: `_bmad-output/initiative-daybyday-v2/tickets/epic-journal-par-jour/tickets/story-chaque-jour-demarre-tout-seul-sans-changement-de-jour-execut-plan.md`
   summary: Deux onglets qui écrivent à la même milliseconde : le dernier écrit gagne (pas de verrou possible avec localStorage).
   evidence: la création des habitudes est déterministe (mêmes octets), donc sans effet ; une coche faite dans la même milliseconde qu'une création ou qu'une autre action de l'autre onglet peut être écrasée (fenêtre de quelques microsecondes entre relecture et écriture).
+- source_plan: `_bmad-output/initiative-daybyday-v2/tickets/epic-journal-par-jour/tickets/story-un-an-de-journal-sans-regression-ni-derive-plan.md`
+  summary: La purge d'un an est irréversible : aucune copie des enregistrements purgés n'existe.
+  evidence: `daybyday.state` ne sauvegarde que l'état d'avant la migration ; une horloge fausse pendant une session où l'utilisateur agit fait purger selon cette date (le garde-fou n'attrape que l'inactivité de plus de 31 jours). À traiter avec le lot 4 (export) ou le lot 6 (serveur comme copie).
+- source_plan: `_bmad-output/initiative-daybyday-v2/tickets/epic-journal-par-jour/tickets/story-un-an-de-journal-sans-regression-ni-derive-plan.md`
+  summary: Le lot 6 devra transporter la purge : un appareil qui synchronise un journal complet ne doit pas ressusciter des entrées purgées ailleurs.
+  evidence: la purge supprime sans marqueur (E03-REQ-38 à 40) ; une synchronisation « dernier écrit gagne » renverrait les entrées de plus d'un an d'un appareil non purgé, qui seraient repurgées à l'ouverture ; sans effet visible mais coût en stockage et en réseau.
